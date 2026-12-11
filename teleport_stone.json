@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "eternalsnow:block/teleport_stone_bottom"
+    },
+    "half=upper": {
+      "model": "eternalsnow:block/teleport_stone_top"
+    }
+  }
+}
