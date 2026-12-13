@@ -1,0 +1,57 @@
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract mod zip
+        run: |
+          set -e
+          ZIP=$(ls -1 *.zip 2>/dev/null | head -n 1 || true)
+          if [ -z "$ZIP" ]; then
+            echo "Zip не найден"
+            exit 1
+          fi
+          echo "ZIP=$ZIP"
+          rm -rf unpacked
+          unzip -o "$ZIP" -d unpacked
+
+          if [ -f unpacked/build.gradle ]; then
+            SRC=unpacked
+          elif [ -f unpacked/eternalsnow/build.gradle ]; then
+            SRC=unpacked/eternalsnow
+          elif [ -f unpacked/eternalsnow_fixed/build.gradle ]; then
+            SRC=unpacked/eternalsnow_fixed
+          else
+            SRC=$(dirname "$(find unpacked -name build.gradle | head -n 1)")
+          fi
+
+          echo "SRC=$SRC"
+          cp -a "$SRC"/. .
+          rm -rf unpacked
+          ls -la
+          test -f build.gradle
+          test -d src
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Build
+        run: gradle build --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eternalsnow-jar
+          path: build/libs/*.jar
