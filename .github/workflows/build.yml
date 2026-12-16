@@ -1,0 +1,49 @@
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Распаковать zip, если исходников нет в корне
+        run: |
+          if [ ! -f build.gradle ] || [ ! -d src ]; then
+            ZIP=$(ls -1t *.zip 2>/dev/null | head -n 1)
+            if [ -z "$ZIP" ]; then
+              echo "Нет ни исходников, ни zip-архива в корне"
+              exit 1
+            fi
+            rm -rf unpacked
+            mkdir unpacked
+            unzip -o -q "$ZIP" -d unpacked
+            SRC_DIR=$(dirname "$(find unpacked -name build.gradle | head -n 1)")
+            cp -r "$SRC_DIR"/. .
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Сборка
+        run: gradle build --no-daemon
+
+      - name: Что получилось
+        run: ls -la build/libs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eternalsnow-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar
