@@ -1,0 +1,155 @@
+package com.eternalsnow;
+
+import java.util.List;
+import java.util.function.BiConsumer;
+
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.component.type.FoodComponent;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.TypedActionResult;
+import net.minecraft.world.World;
+
+/** Десять предметов с текстурами: фонарь, кровать, печь, яблоко, суп, хлеб, мёд, зелье, гриб, цветок. */
+public final class ExtraItems {
+    private ExtraItems() {
+    }
+
+    /** Предмет, который по ПКМ делает действие и уходит на перезарядку. */
+    static final class ActionItem extends Item {
+        private final int cooldownTicks;
+        private final BiConsumer<World, PlayerEntity> action;
+
+        ActionItem(Settings settings, int cooldownTicks, BiConsumer<World, PlayerEntity> action) {
+            super(settings);
+            this.cooldownTicks = cooldownTicks;
+            this.action = action;
+        }
+
+        @Override
+        public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+            ItemStack stack = user.getStackInHand(hand);
+            if (user.getItemCooldownManager().isCoolingDown(this)) {
+                return TypedActionResult.fail(stack);
+            }
+            if (!world.isClient()) {
+                action.accept(world, user);
+                user.getItemCooldownManager().set(this, cooldownTicks);
+            }
+            return TypedActionResult.success(stack, world.isClient());
+        }
+    }
+
+    /** Грибы: съедаются и дают один случайный эффект. */
+    static final class MushroomItem extends Item {
+        private static final List<RegistryEntry<StatusEffect>> EFFECTS = List.of(
+                StatusEffects.SPEED, StatusEffects.JUMP_BOOST, StatusEffects.STRENGTH,
+                StatusEffects.REGENERATION, StatusEffects.WATER_BREATHING, StatusEffects.GLOWING);
+
+        MushroomItem(Settings settings) {
+            super(settings);
+        }
+
+        @Override
+        public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
+            ItemStack result = super.finishUsing(stack, world, user);
+            if (!world.isClient()) {
+                RegistryEntry<StatusEffect> effect = EFFECTS.get(world.random.nextInt(EFFECTS.size()));
+                user.addStatusEffect(new StatusEffectInstance(effect, 600, 0));
+            }
+            return result;
+        }
+    }
+
+    private static FoodComponent food(int nutrition, float saturation, RegistryEntry<StatusEffect> effect, int ticks) {
+        FoodComponent.Builder builder = new FoodComponent.Builder()
+                .nutrition(nutrition)
+                .saturationModifier(saturation)
+                .alwaysEdible();
+        if (effect != null) {
+            builder.statusEffect(new StatusEffectInstance(effect, ticks, 0), 1.0f);
+        }
+        return builder.build();
+    }
+
+    private static Item.Settings stack1() {
+        return new Item.Settings().maxCount(1);
+    }
+
+    public static final Item QUANTUM_LANTERN = reg("quantum_lantern", new Item(stack1()));
+
+    public static final Item CLOUD_BED = reg("cloud_bed", new ActionItem(stack1(), 1200, (world, player) -> {
+        player.heal(6.0f);
+        player.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 200, 1));
+    }));
+
+    public static final Item STAR_FURNACE = reg("star_furnace", new ActionItem(stack1(), 1200, (world, player) ->
+            player.addStatusEffect(new StatusEffectInstance(StatusEffects.HASTE, 600, 1))));
+
+    public static final Item QUANTUM_APPLE = reg("quantum_apple", new Item(new Item.Settings()
+            .food(food(4, 0.6f, StatusEffects.SPEED, 300))));
+
+    public static final Item STAR_SOUP = reg("star_soup", new Item(new Item.Settings().maxCount(1)
+            .food(food(8, 0.8f, StatusEffects.REGENERATION, 100))));
+
+    public static final Item MOON_BREAD = reg("moon_bread", new Item(new Item.Settings()
+            .food(food(5, 0.6f, StatusEffects.NIGHT_VISION, 1200))));
+
+    public static final Item CRYSTAL_HONEY = reg("crystal_honey", new Item(new Item.Settings()
+            .food(food(3, 0.4f, StatusEffects.RESISTANCE, 600))));
+
+    public static final Item LEVITATION_POTION = reg("levitation_potion", new Item(new Item.Settings()
+            .food(food(0, 0f, StatusEffects.SLOW_FALLING, 600))));
+
+    public static final Item QUANTUM_MUSHROOM = reg("quantum_mushroom", new MushroomItem(new Item.Settings()
+            .food(food(2, 0.3f, null, 0))));
+
+    public static final Item ECHO_FLOWER = reg("echo_flower", new ActionItem(stack1(), 600, (world, player) ->
+            world.getEntitiesByClass(LivingEntity.class, player.getBoundingBox().expand(24.0),
+                            e -> e != player)
+                    .forEach(e -> e.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 200, 0)))));
+
+    private static Item reg(String name, Item item) {
+        return Registry.register(Registries.ITEM, Identifier.of("eternalsnow", name), item);
+    }
+
+    public static void init() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
+            entries.add(QUANTUM_LANTERN);
+            entries.add(CLOUD_BED);
+            entries.add(STAR_FURNACE);
+            entries.add(QUANTUM_APPLE);
+            entries.add(STAR_SOUP);
+            entries.add(MOON_BREAD);
+            entries.add(CRYSTAL_HONEY);
+            entries.add(LEVITATION_POTION);
+            entries.add(QUANTUM_MUSHROOM);
+            entries.add(ECHO_FLOWER);
+        });
+
+        // Квантовый фонарь: пока держишь его в руке, даёт ночное зрение.
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (server.getTicks() % 20 != 0) {
+                return;
+            }
+            for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+                if (p.getMainHandStack().isOf(QUANTUM_LANTERN) || p.getOffHandStack().isOf(QUANTUM_LANTERN)) {
+                    p.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 260, 0, false, false));
+                }
+            }
+        });
+    }
+}
