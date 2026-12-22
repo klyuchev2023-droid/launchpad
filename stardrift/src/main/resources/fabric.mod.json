@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "stardrift",
+  "version": "0.1.0",
+  "name": "Stardrift",
+  "description": "Звёздный дрейф: туманные осколки, туманный слиток и фонарь, который светится по ночам.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.stardrift.Stardrift"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
