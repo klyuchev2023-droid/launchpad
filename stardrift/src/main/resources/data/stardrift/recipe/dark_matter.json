@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "stardrift:eclipse_shard"}, {"item": "stardrift:nebula_dust"}], "result": {"id": "stardrift:dark_matter", "count": 1}}

@@ -26,6 +26,18 @@ public class Stardrift implements ModInitializer {
     public static final Item ECLIPSE_SHARD = registerItem("eclipse_shard", new Item(new Item.Settings()));
     public static final Item ORBIT_WIRE = registerItem("orbit_wire", new Item(new Item.Settings()));
 
+    public static final Item STARDUST_FLAKE = registerItem("stardust_flake", new Item(new Item.Settings()));
+    public static final Item NOVA_SHELL = registerItem("nova_shell", new Item(new Item.Settings()));
+    public static final Item QUASAR_DUST = registerItem("quasar_dust", new Item(new Item.Settings()));
+    public static final Item VOID_CINDER = registerItem("void_cinder", new Item(new Item.Settings()));
+    public static final Item LUMEN_MOSS = registerItem("lumen_moss", new Item(new Item.Settings()));
+    public static final Item CRATER_STONE = registerItem("crater_stone", new Item(new Item.Settings()));
+    public static final Item PRISM_SHARD = registerItem("prism_shard", new Item(new Item.Settings()));
+    public static final Item SOLAR_FLARE = registerItem("solar_flare", new Item(new Item.Settings()));
+    public static final Item FROST_NEBULA = registerItem("frost_nebula", new Item(new Item.Settings()));
+    public static final Item STARLIT_THREAD = registerItem("starlit_thread", new Item(new Item.Settings()));
+    public static final Item METEOR_PEBBLE = registerItem("meteor_pebble", new Item(new Item.Settings()));
+    public static final Item DARK_MATTER = registerItem("dark_matter", new Item(new Item.Settings()));
     public static final Block NEBULA_LANTERN = registerBlock("nebula_lantern", new NebulaLantern(
             Block.Settings.create().strength(1.5f).requiresTool().luminance(state -> 14)));
 
@@ -45,6 +57,18 @@ public class Stardrift implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(DRIFT_SHARD);
             entries.add(NEBULA_INGOT);
+            entries.add(STARDUST_FLAKE);
+            entries.add(NOVA_SHELL);
+            entries.add(QUASAR_DUST);
+            entries.add(VOID_CINDER);
+            entries.add(LUMEN_MOSS);
+            entries.add(CRATER_STONE);
+            entries.add(PRISM_SHARD);
+            entries.add(SOLAR_FLARE);
+            entries.add(FROST_NEBULA);
+            entries.add(STARLIT_THREAD);
+            entries.add(METEOR_PEBBLE);
+            entries.add(DARK_MATTER);
             entries.add(NEBULA_DUST);
             entries.add(COMET_FRAGMENT);
             entries.add(STAR_SALT);

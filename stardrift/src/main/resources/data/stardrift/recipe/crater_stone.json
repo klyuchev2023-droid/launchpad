@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:cobblestone"}, {"item": "stardrift:comet_fragment"}], "result": {"id": "stardrift:crater_stone", "count": 2}}

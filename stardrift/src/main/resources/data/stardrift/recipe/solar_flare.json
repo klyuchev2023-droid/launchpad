@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:blaze_rod"}, {"item": "stardrift:nebula_dust"}], "result": {"id": "stardrift:solar_flare", "count": 1}}

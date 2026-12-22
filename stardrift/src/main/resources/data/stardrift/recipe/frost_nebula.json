@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:packed_ice"}, {"item": "stardrift:nebula_dust"}], "result": {"id": "stardrift:frost_nebula", "count": 1}}
