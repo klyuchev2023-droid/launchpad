@@ -1,14 +1,21 @@
 {
   "schemaVersion": 1,
   "id": "stardrift",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "name": "Stardrift",
   "description": "Звёздный дрейф: туманные осколки, туманный слиток и фонарь, который светится по ночам.",
-  "authors": ["You"],
+  "authors": [
+    "You"
+  ],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.stardrift.Stardrift"]
+    "main": [
+      "com.stardrift.Stardrift"
+    ],
+    "client": [
+      "com.stardrift.StardriftClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.16.0",

@@ -1,6 +1,9 @@
 package com.stardrift;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
@@ -22,7 +25,7 @@ public class Stardrift implements ModInitializer {
     public static final Item ION_CRYSTAL = registerItem("ion_crystal", new Item(new Item.Settings()));
     public static final Item METEOR_IRON = registerItem("meteor_iron", new Item(new Item.Settings()));
     public static final Item GALAXY_GEM = registerItem("galaxy_gem", new Item(new Item.Settings()));
-    public static final Item PULSAR_CORE = registerItem("pulsar_core", new Item(new Item.Settings()));
+    public static final Item PULSAR_CORE = registerItem("pulsar_core", new PulsarCoreItem(new Item.Settings().maxCount(1)));
     public static final Item ECLIPSE_SHARD = registerItem("eclipse_shard", new Item(new Item.Settings()));
     public static final Item ORBIT_WIRE = registerItem("orbit_wire", new Item(new Item.Settings()));
 
@@ -56,6 +59,11 @@ public class Stardrift implements ModInitializer {
     public static final Item NEBULA_LANTERN_ITEM = registerItem("nebula_lantern",
             new BlockItem(NEBULA_LANTERN, new Item.Settings()));
 
+    public static final EntityType<NebulaWardenEntity> NEBULA_WARDEN = Registry.register(Registries.ENTITY_TYPE,
+            Identifier.of("stardrift", "nebula_warden"),
+            EntityType.Builder.create(NebulaWardenEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(0.9f, 2.4f).maxTrackingRange(10).build("nebula_warden"));
+
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of("stardrift", name), item);
     }
@@ -66,6 +74,7 @@ public class Stardrift implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        FabricDefaultAttributeRegistry.register(NEBULA_WARDEN, NebulaWardenEntity.createAttributes());
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(DRIFT_SHARD);
             entries.add(NEBULA_INGOT);
