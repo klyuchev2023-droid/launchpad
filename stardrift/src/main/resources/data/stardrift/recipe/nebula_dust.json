@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "stardrift:drift_shard"}, {"item": "minecraft:gunpowder"}], "result": {"id": "stardrift:nebula_dust", "count": 2}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "stardrift:nebula_dust"}, {"item": "minecraft:sugar"}], "result": {"id": "stardrift:star_salt", "count": 2}}

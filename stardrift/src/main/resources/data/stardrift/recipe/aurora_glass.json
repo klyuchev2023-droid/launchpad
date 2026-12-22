@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["GGG", "GNG", "GGG"], "key": {"G": {"item": "minecraft:glass"}, "N": {"item": "stardrift:nebula_dust"}}, "result": {"id": "stardrift:aurora_glass", "count": 4}}

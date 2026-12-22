@@ -13,6 +13,18 @@ import net.minecraft.util.Identifier;
 public class Stardrift implements ModInitializer {
     public static final Item DRIFT_SHARD = registerItem("drift_shard", new DriftShardItem(new Item.Settings().maxCount(16)));
     public static final Item NEBULA_INGOT = registerItem("nebula_ingot", new Item(new Item.Settings()));
+    public static final Item NEBULA_DUST = registerItem("nebula_dust", new Item(new Item.Settings()));
+    public static final Item COMET_FRAGMENT = registerItem("comet_fragment", new Item(new Item.Settings()));
+    public static final Item STAR_SALT = registerItem("star_salt", new Item(new Item.Settings()));
+    public static final Item AURORA_GLASS = registerItem("aurora_glass", new Item(new Item.Settings()));
+    public static final Item LUNAR_PEARL_DUST = registerItem("lunar_pearl_dust", new Item(new Item.Settings()));
+    public static final Item COSMIC_SAND = registerItem("cosmic_sand", new Item(new Item.Settings()));
+    public static final Item ION_CRYSTAL = registerItem("ion_crystal", new Item(new Item.Settings()));
+    public static final Item METEOR_IRON = registerItem("meteor_iron", new Item(new Item.Settings()));
+    public static final Item GALAXY_GEM = registerItem("galaxy_gem", new Item(new Item.Settings()));
+    public static final Item PULSAR_CORE = registerItem("pulsar_core", new Item(new Item.Settings()));
+    public static final Item ECLIPSE_SHARD = registerItem("eclipse_shard", new Item(new Item.Settings()));
+    public static final Item ORBIT_WIRE = registerItem("orbit_wire", new Item(new Item.Settings()));
 
     public static final Block NEBULA_LANTERN = registerBlock("nebula_lantern", new NebulaLantern(
             Block.Settings.create().strength(1.5f).requiresTool().luminance(state -> 14)));
@@ -33,6 +45,18 @@ public class Stardrift implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(DRIFT_SHARD);
             entries.add(NEBULA_INGOT);
+            entries.add(NEBULA_DUST);
+            entries.add(COMET_FRAGMENT);
+            entries.add(STAR_SALT);
+            entries.add(AURORA_GLASS);
+            entries.add(LUNAR_PEARL_DUST);
+            entries.add(COSMIC_SAND);
+            entries.add(ION_CRYSTAL);
+            entries.add(METEOR_IRON);
+            entries.add(GALAXY_GEM);
+            entries.add(PULSAR_CORE);
+            entries.add(ECLIPSE_SHARD);
+            entries.add(ORBIT_WIRE);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> entries.add(NEBULA_LANTERN_ITEM));
     }
