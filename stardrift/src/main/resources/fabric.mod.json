@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stardrift",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "name": "Stardrift",
   "description": "Звёздный дрейф: туманные осколки, туманный слиток и фонарь, который светится по ночам.",
   "authors": ["You"],
