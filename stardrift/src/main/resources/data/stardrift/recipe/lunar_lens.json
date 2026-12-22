@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:glass"}, {"item": "stardrift:lunar_pearl_dust"}], "result": {"id": "stardrift:lunar_lens", "count": 2}}

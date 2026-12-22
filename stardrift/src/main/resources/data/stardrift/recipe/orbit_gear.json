@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "stardrift:meteor_iron"}, {"item": "minecraft:redstone"}], "result": {"id": "stardrift:orbit_gear", "count": 1}}

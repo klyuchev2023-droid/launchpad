@@ -53,6 +53,18 @@ public class Stardrift implements ModInitializer {
     public static final Item VOID_WING_SCALE = registerItem("void_wing_scale", new Item(new Item.Settings()));
     public static final Item HALO_RING = registerItem("halo_ring", new Item(new Item.Settings()));
     public static final Item ZODIAC_CHIP = registerItem("zodiac_chip", new Item(new Item.Settings()));
+    public static final Item CELESTIAL_INK = registerItem("celestial_ink", new Item(new Item.Settings()));
+    public static final Item NEBULA_LEAF = registerItem("nebula_leaf", new Item(new Item.Settings()));
+    public static final Item ORBIT_GEAR = registerItem("orbit_gear", new Item(new Item.Settings()));
+    public static final Item ION_DUST = registerItem("ion_dust", new Item(new Item.Settings()));
+    public static final Item ECLIPSE_INK = registerItem("eclipse_ink", new Item(new Item.Settings()));
+    public static final Item LUNAR_LENS = registerItem("lunar_lens", new Item(new Item.Settings()));
+    public static final Item DRIFT_FEATHER = registerItem("drift_feather", new Item(new Item.Settings()));
+    public static final Item COMET_CANDLE = registerItem("comet_candle", new Item(new Item.Settings()));
+    public static final Item NOVA_SEED = registerItem("nova_seed", new Item(new Item.Settings()));
+    public static final Item HALO_DUST = registerItem("halo_dust", new Item(new Item.Settings()));
+    public static final Item STAR_TILE = registerItem("star_tile", new Item(new Item.Settings()));
+    public static final Item STARLIT_DEW = registerItem("starlit_dew", new Item(new Item.Settings()));
     public static final Block NEBULA_LANTERN = registerBlock("nebula_lantern", new NebulaLantern(
             Block.Settings.create().strength(1.5f).requiresTool().luminance(state -> 14)));
 
@@ -78,6 +90,18 @@ public class Stardrift implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(DRIFT_SHARD);
             entries.add(NEBULA_INGOT);
+            entries.add(CELESTIAL_INK);
+            entries.add(NEBULA_LEAF);
+            entries.add(ORBIT_GEAR);
+            entries.add(ION_DUST);
+            entries.add(ECLIPSE_INK);
+            entries.add(LUNAR_LENS);
+            entries.add(DRIFT_FEATHER);
+            entries.add(COMET_CANDLE);
+            entries.add(NOVA_SEED);
+            entries.add(HALO_DUST);
+            entries.add(STAR_TILE);
+            entries.add(STARLIT_DEW);
             entries.add(NEBULA_QUARTZ);
             entries.add(COMET_ASH);
             entries.add(LUMINA_PETAL);

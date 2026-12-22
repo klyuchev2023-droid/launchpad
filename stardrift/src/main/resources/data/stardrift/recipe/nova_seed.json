@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:wheat_seeds"}, {"item": "stardrift:nova_shell"}], "result": {"id": "stardrift:nova_seed", "count": 2}}

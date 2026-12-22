@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:feather"}, {"item": "stardrift:stardust_flake"}], "result": {"id": "stardrift:drift_feather", "count": 1}}

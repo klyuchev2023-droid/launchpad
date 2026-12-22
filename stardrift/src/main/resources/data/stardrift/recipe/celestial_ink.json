@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:ink_sac"}, {"item": "stardrift:nebula_dust"}], "result": {"id": "stardrift:celestial_ink", "count": 2}}
