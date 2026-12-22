@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:glass"}, {"item": "stardrift:void_cinder"}], "result": {"id": "stardrift:rift_glass", "count": 2}}

@@ -38,6 +38,18 @@ public class Stardrift implements ModInitializer {
     public static final Item STARLIT_THREAD = registerItem("starlit_thread", new Item(new Item.Settings()));
     public static final Item METEOR_PEBBLE = registerItem("meteor_pebble", new Item(new Item.Settings()));
     public static final Item DARK_MATTER = registerItem("dark_matter", new Item(new Item.Settings()));
+    public static final Item NEBULA_QUARTZ = registerItem("nebula_quartz", new Item(new Item.Settings()));
+    public static final Item COMET_ASH = registerItem("comet_ash", new Item(new Item.Settings()));
+    public static final Item LUMINA_PETAL = registerItem("lumina_petal", new Item(new Item.Settings()));
+    public static final Item VORTEX_COIL = registerItem("vortex_coil", new Item(new Item.Settings()));
+    public static final Item RIFT_GLASS = registerItem("rift_glass", new Item(new Item.Settings()));
+    public static final Item ORBIT_BEAD = registerItem("orbit_bead", new Item(new Item.Settings()));
+    public static final Item EMBER_SALT = registerItem("ember_salt", new Item(new Item.Settings()));
+    public static final Item PULSE_GEL = registerItem("pulse_gel", new Item(new Item.Settings()));
+    public static final Item ASTRAL_BONE = registerItem("astral_bone", new Item(new Item.Settings()));
+    public static final Item VOID_WING_SCALE = registerItem("void_wing_scale", new Item(new Item.Settings()));
+    public static final Item HALO_RING = registerItem("halo_ring", new Item(new Item.Settings()));
+    public static final Item ZODIAC_CHIP = registerItem("zodiac_chip", new Item(new Item.Settings()));
     public static final Block NEBULA_LANTERN = registerBlock("nebula_lantern", new NebulaLantern(
             Block.Settings.create().strength(1.5f).requiresTool().luminance(state -> 14)));
 
@@ -57,6 +69,18 @@ public class Stardrift implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(DRIFT_SHARD);
             entries.add(NEBULA_INGOT);
+            entries.add(NEBULA_QUARTZ);
+            entries.add(COMET_ASH);
+            entries.add(LUMINA_PETAL);
+            entries.add(VORTEX_COIL);
+            entries.add(RIFT_GLASS);
+            entries.add(ORBIT_BEAD);
+            entries.add(EMBER_SALT);
+            entries.add(PULSE_GEL);
+            entries.add(ASTRAL_BONE);
+            entries.add(VOID_WING_SCALE);
+            entries.add(HALO_RING);
+            entries.add(ZODIAC_CHIP);
             entries.add(STARDUST_FLAKE);
             entries.add(NOVA_SHELL);
             entries.add(QUASAR_DUST);

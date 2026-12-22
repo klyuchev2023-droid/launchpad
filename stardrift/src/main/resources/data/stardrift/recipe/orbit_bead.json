@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "stardrift:nebula_dust"}, {"item": "stardrift:orbit_wire"}], "result": {"id": "stardrift:orbit_bead", "count": 2}}

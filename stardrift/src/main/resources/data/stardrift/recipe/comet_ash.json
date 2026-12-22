@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "stardrift:comet_fragment"}, {"item": "minecraft:charcoal"}], "result": {"id": "stardrift:comet_ash", "count": 2}}
