@@ -11,7 +11,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 
 public class Stardrift implements ModInitializer {
-    public static final Item DRIFT_SHARD = registerItem("drift_shard", new Item(new Item.Settings()));
+    public static final Item DRIFT_SHARD = registerItem("drift_shard", new DriftShardItem(new Item.Settings().maxCount(16)));
     public static final Item NEBULA_INGOT = registerItem("nebula_ingot", new Item(new Item.Settings()));
 
     public static final Block NEBULA_LANTERN = registerBlock("nebula_lantern", new NebulaLantern(
