@@ -1,0 +1,290 @@
+{
+  "block.stone.break": {
+    "sounds": [
+      {
+        "name": "stud:brick_break"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.stone.place": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.stone.step": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.stone.hit": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.stone.fall": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.wood.break": {
+    "sounds": [
+      {
+        "name": "stud:brick_break"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.wood.place": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.wood.step": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.wood.hit": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.wood.fall": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.grass.break": {
+    "sounds": [
+      {
+        "name": "stud:brick_break"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.grass.place": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.grass.step": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.grass.hit": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.grass.fall": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.gravel.break": {
+    "sounds": [
+      {
+        "name": "stud:brick_break"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.gravel.place": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.gravel.step": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.gravel.hit": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.gravel.fall": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.sand.break": {
+    "sounds": [
+      {
+        "name": "stud:brick_break"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.sand.place": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.sand.step": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.sand.hit": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.sand.fall": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.wool.break": {
+    "sounds": [
+      {
+        "name": "stud:brick_break"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.wool.place": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.wool.step": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.wool.hit": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.wool.fall": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.metal.break": {
+    "sounds": [
+      {
+        "name": "stud:brick_break"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.metal.place": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.metal.step": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.metal.hit": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.metal.fall": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.glass.break": {
+    "sounds": [
+      {
+        "name": "stud:brick_break"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.glass.place": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.glass.step": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  },
+  "block.glass.hit": {
+    "sounds": [
+      {
+        "name": "stud:brick_place"
+      }
+    ]
+  },
+  "block.glass.fall": {
+    "sounds": [
+      {
+        "name": "stud:brick_step"
+      }
+    ]
+  }
+}
