@@ -1,0 +1,19 @@
+name: Превью боссов
+
+on:
+  push:
+    paths:
+      - 'bosses-preview/**'
+      - '.github/workflows/bosses-preview.yml'
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bosses-gif
+          path: bosses-preview/*.gif
