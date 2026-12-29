@@ -291,6 +291,8 @@ def teleport_stone():
     for a in range(4):
         q=a*T/4; sx,sz=math.sin(q),math.cos(q); tx,tz=math.cos(q),-math.sin(q)
         def face(u,y,w,h,c,rz=0,out=4.15,g=False):
+            if rz and a%2:   # на боковых гранях поворот идёт вокруг другой оси
+                C(sx*out+tx*u,y,sz*out+tz*u,.5,h,w,c,rx=rz,g=g); return
             C(sx*out+tx*u,y,sz*out+tz*u,w,h,.5,c,ry=q,rz=rz,g=g)
         face(0,-4.2,4.6,9.4,dk)
         face(0,-4.2,.8,7,0x58d8ff,out=4.5,g=True); face(0,-1.6,2.8,.8,0x58d8ff,out=4.5,g=True)
