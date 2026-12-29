@@ -122,10 +122,13 @@ def summon_whistle():
     for x in (1,4,7): G(x,0,2.6,1.2,1.2,.4,0x60e8ff,rz=T/8)
     ring(-9,6.5,0,3.4,1.2,0xf0b838,12); ring(-9,11.5,0,2,.8,0xd89820,10)
 def ingot(c,dk,lt,gl):
+    global P
+    old=P; P=empty('tilt',old,(0,0,0),(0.55,0.45,0.2))
     for y,w,d in ((-3,20,11),(-.6,18.4,9.6),(1.8,16.6,8.2)): C(0,y,0,w,2.5,d,c)
     C(0,-4.6,0,20.6,.9,11.6,dk); C(0,3.3,0,14,.7,6,lt)
     G(0,3.9,0,4,.6,4,gl,ry=T/8); 
     for x,z in ((-5,1.5),(5.5,-1),(3,2)): G(x,3.8,z,1,.5,1,0xffffff,ry=T/8)
+    P=old
 def teleport_ingot(): ingot(0x2cc8a8,0x0e5a50,0x90ffe0,0xd0fff0)
 def quantum_ingot(): ingot(0x40c0f0,0x1440a0,0xa0f8ff,0xe0ffff)
 def infinite_ingot():
