@@ -40,6 +40,17 @@ jobs:
       - name: Что получилось
         run: ls -la build/libs
 
+      - name: Проверка, что 3D в руке подключилось
+        run: |
+          JAR=$(ls build/libs/*.jar | grep -v -e sources -e dev | head -n 1)
+          rm -rf /tmp/check && mkdir -p /tmp/check
+          unzip -o -q "$JAR" -d /tmp/check
+          cd /tmp/check
+          javap -v -p com/eternalsnow/mixin/ItemRendererMixin.class | grep -E 'method=|class_|method_' | head -n 40
+          cat *refmap*.json 2>/dev/null || true
+          javap -v -p com/eternalsnow/mixin/ItemRendererMixin.class | grep -q 'method_' \
+            || grep -q ItemRendererMixin *refmap*.json
+
       - uses: actions/upload-artifact@v4
         with:
           name: eternalsnow-jar
