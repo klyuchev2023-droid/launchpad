@@ -14,7 +14,7 @@ def cell(n,title,f):
     d.text((150,326),title,font=F(16),fill='white',anchor='mm'); return c
 os.makedirs('../itout',exist_ok=True)
 for k,(page,items) in enumerate(m.LIST):
-    cols=4 if len(items)!=9 else 3; rows=(len(items)+cols-1)//cols
+    cols=3 if len(items)==9 else 4; rows=(len(items)+cols-1)//cols
     frames=[]
     for f in range(m.N):
         o=Image.new('RGB',(cols*300,rows*340),BG)

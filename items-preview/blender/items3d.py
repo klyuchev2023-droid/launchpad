@@ -46,11 +46,30 @@ def teleport_scythe():
         C(x,y,0,w,h,1.2,0x18b8d8,rz=a); G(x-math.sin(-a)*h*.45,y-h*.48*math.cos(a),0,w,.8,.7,0xd8ffff,rz=a); C(x+math.sin(-a)*h*.4,y+h*.45*math.cos(a),0,w,1.2,1.8,0x0c5c88,rz=a)
     C(-4,13,0,5,2.6,1.6,0x0c5c88,rz=.3); G(-7,12,0,2.4,1.4,1,0x58f0ff,rz=.5)
 def flight_sword():
-    hilt(0x181428,0x46306a,0x1c5560,0x58ffc0)
-    for y,w,h in ((-2,3.6,6),(4,4.6,6),(10,4,6),(14.5,2.8,3),(17,1.4,2)):
-        C(0,y,0,w,h,1,0x1c7f78); G(0,y,0,w*.3,h,1.4,0x70ffc8)
+    # рукоять: обмотка из чередующихся колец, навершие с камнем и когтями
+    C(0,-12,0,1.6,7.4,1.6,0x140f24)
+    for k in range(7): C(0,-15+k*1.02,0,2.1,.5,2.1,0x5a3c8c if k%2 else 0x2c2148,rz=.16,ry=T/8)
+    C(0,-16.4,0,3,1.2,3,0x2a7c78); crystal(0,-18.2,0,1.5,3.4,0x58ffc0,0xd8fff0)
+    for s in (-1,1): C(s*1.9,-17.2,0,.8,2.8,1.4,0x1c5560,rz=s*.6)
+    # гарда: сердцевина и по пять перьев-крыльев с каждой стороны
+    C(0,-7.4,0,4.6,2.6,3,0x123c48); C(0,-7.4,0,3.2,3.6,2.4,0x1c5560)
+    crystal(0,-7.4,1.9,1.3,3.6,0x70ffd0,0xe8fff8); crystal(0,-7.4,-1.9,1.3,3.6,0x70ffd0,0xe8fff8)
     for s in (-1,1):
-        for k,(y,l) in enumerate(((-3,7),(0,5.6),(3,4))): C(s*(3.4+l*.25),y+k*.6,0,l,1.3,.5,0x2aa890 if k%2 else 0x105050,rz=s*.55)
+        C(s*3.6,-6.6,0,4,1.5,2,0x2a8c84,rz=s*.3); C(s*6.6,-5.2,0,3.4,1.2,1.6,0x3cb4a0,rz=s*.55)
+        for k,(x,y,l,a) in enumerate(((8.6,-2.4,7.4,.42),(7,-3.2,6.6,.62),(5.6,-4.2,5.4,.85),(4.4,-5.4,3.8,1.1))):
+            z=.18*k
+            C(s*x,y,z,1.3,l,.5,(0x1c6c68,0x2a9488,0x3cb4a0,0x58d8b8)[k],rz=-s*a)
+            G(s*x+s*math.sin(a)*l*.5,y+math.cos(a)*l*.5,z,.8,1.4,.6,0xa8ffe0,rz=-s*a)
+        G(s*9.6,-9,0,.9,.9,.9,0x58ffc0,rz=T/8)
+    # клинок: тёмный обух, светлые лезвия, светящийся дол с рунами, сужается к острию
+    for i,(y,w) in enumerate(((-4.6,4.2),(-2.2,4.8),(.2,5),(2.6,4.6),(5,4),(7.4,4.2),(9.8,4.4),(12.2,3.8),(14.4,3),(16.4,2.1),(18.2,1.2))):
+        h=2.45 if y<13 else 2.1
+        C(0,y,0,w*.62,h,1.3,0x104a4c); C(0,y,0,w,h,.7,0x1c7f78)
+        for s in (-1,1): C(s*w*.5,y,0,.45,h,.45,0x8cf0d0)
+    G(0,4,0,.55,17,1.55,0x58ffc0); G(0,19.7,0,.7,1.6,.6,0xe0fff4,rz=T/8)
+    for y in (-2.6,1.4,5.4,9.4): G(0,y,0,1.5,1.5,1.5,0xc8ffe8,rz=T/8)
+    for s in (-1,1):
+        C(s*3,-3.4,0,1,3.6,.8,0x2a9488,rz=-s*.5); C(s*2.9,8.6,0,.8,2.8,.7,0x2a9488,rz=-s*.5)
 def storm_blade():
     hilt(0x1a2a6a,0xffd040,0x1440a8,0xffee60)
     x=0
@@ -240,12 +259,38 @@ def teleport_scroll():
     for a in range(5): G(math.cos(a*T/5+T/4)*2.4,math.sin(a*T/5+T/4)*2.4,.8,1.4,1.4,.6,0xa850ff,rz=T/8)
     G(0,0,.8,1.6,1.6,.8,0x40f0e0,rz=T/8)
 def teleport_stone():
-    C(0,-13,0,15,3,15,0x2c343c); C(0,-10.4,0,12,2.4,12,0x70808c); C(0,-3,0,9,13,9,0x4c5862); C(0,5,0,11,3,11,0x25343c); C(0,8,0,8,3,8,0x70808c)
-    for y in (-7,1): C(0,y,0,10,1.4,10,0x88c8e0)
+    st,dk,lt,ice=0x56646e,0x2a333c,0x8494a0,0x9cd8ec
+    # ступенчатое основание с угловыми камнями
+    C(0,-16,0,17,2,17,dk); C(0,-14.2,0,14,1.8,14,st); C(0,-12.7,0,11.4,1.4,11.4,lt)
+    for x in (-1,1):
+        for z in (-1,1):
+            C(x*7,-13.8,z*7,3,3,3,st); C(x*7,-11.6,z*7,1.8,1.6,1.8,lt); G(x*7,-10.2,z*7,1,1.4,1,0x58d8ff,ry=T/8)
+    # столб с рёбрами и тремя поясами
+    C(0,-4,0,8,16,8,st)
+    for x in (-1,1):
+        for z in (-1,1): C(x*4,-4,z*4,1.8,16,1.8,dk)
+    for y,w in ((-11,10.6),(2.6,10.6),(4.4,12)): C(0,y,0,w,1.3,w,lt)
+    for y in (-9.6,1.2): C(0,y,0,9.4,.6,9.4,ice)
+    # на каждой грани ниша со светящейся руной
     for a in range(4):
-        q=a*T/4; G(math.sin(q)*4.7,-3,math.cos(q)*4.7,2.6,5,.6,0x58d8ff,ry=q)
-    crystal(0,14,0,2.6,9,0x60e0ff,0xe0ffff)
-    for a in range(4): q=a*T/4+T/8; G(math.cos(q)*8,12,math.sin(q)*8,1.4,1.4,1.4,0x90f0ff,rz=T/8)
+        q=a*T/4; sx,sz=math.sin(q),math.cos(q); tx,tz=math.cos(q),-math.sin(q)
+        def face(u,y,w,h,c,rz=0,out=4.15,g=False):
+            C(sx*out+tx*u,y,sz*out+tz*u,w,h,.5,c,ry=q,rz=rz,g=g)
+        face(0,-4.2,4.6,9.4,dk)
+        face(0,-4.2,.8,7,0x58d8ff,out=4.5,g=True); face(0,-1.6,2.8,.8,0x58d8ff,out=4.5,g=True)
+        face(0,-4.4,2,2,0xc8f4ff,T/8,4.7,True); face(0,-7,2.4,.7,0x58d8ff,out=4.5,g=True)
+        for u in (-1.3,1.3): face(u,-6.2,.7,1.6,0x58d8ff,out=4.5,g=True)
+    # чаша и парящий кристалл
+    C(0,6,0,9,2,9,dk)
+    for x in (-1,1):
+        for z in (-1,1):
+            C(x*5,7,z*5,2,3.4,2,st); C(x*4.4,9.4,z*4.4,1.5,2.6,1.5,lt,rz=x*.35,rx=-z*.35)
+    G(0,7.4,0,4,1,4,0x58d8ff,ry=T/8)
+    crystal(0,14.4,0,3,11,0x60e0ff,0xe8ffff)
+    ring(0,14.4,0,6.4,.7,0x90f0ff,24,True,True); ring(0,11,0,4.4,.5,0x58d8ff,18,True,True)
+    for a in range(4):
+        q=a*T/4+T/8
+        crystal(math.cos(q)*9,9+2*(a%2),math.sin(q)*9,1,4,0x90f0ff,0xe0ffff)
 def quantum_wings():
     C(0,-1,0,4,9,3,0x141030); G(0,0,1.8,2,2,.8,0x70e8ff,rz=T/8); G(0,-7,0,1.6,3,1.6,0xffd860)
     for s in (-1,1):
@@ -277,9 +322,9 @@ def quantum_creeper_spawn_egg(): egg(0x30b868,0x281848,0xd0ff90,3)
 def quantum_silverfish_spawn_egg(): egg(0x788098,0xa050e8,0xff70e0,4)
 
 LIST=[('Оружие и инструменты',[('teleport_scythe','Коса телепорта'),('flight_sword','Меч полёта'),('storm_blade','Грозовой клинок'),('frost_blade','Ледяной клинок'),('shadow_dagger','Кинжал тени'),('forest_staff','Посох леса'),('quantum_pickaxe','Квантовая кирка'),('quantum_shield','Квантовый щит'),('grapple_rod','Удочка захвата'),('grapple_anchor','Гарпун-якорь'),('obsidian_stick','Обсидиановая палка'),('summon_whistle','Призывной свисток')]),
- ('Материалы и сердца',[('teleport_ingot','Слиток телепорта'),('quantum_ingot','Квантовый слиток'),('infinite_ingot','Бесконечный слиток'),('shadow_ingot','Теневой слиток'),('void_dust','Пустотная пыль'),('star_shard','Звёздный осколок'),('echo_crystal','Кристалл эха'),('stone_heart','Сердце камня'),('blizzard_heart','Сердце вьюги'),('ice_heart','Ледяное сердце'),('frost_charm','Ледяной оберег'),('ember_drop','Пламенная капля')]),
+ ('Материалы и сердца',[('void_dust','Пустотная пыль'),('star_shard','Звёздный осколок'),('echo_crystal','Кристалл эха'),('stone_heart','Сердце камня'),('blizzard_heart','Сердце вьюги'),('ice_heart','Ледяное сердце'),('frost_charm','Ледяной оберег'),('ember_drop','Пламенная капля')]),
  ('Талисманы и кольца',[('void_ring','Кольцо пустоты'),('dimension_ring','Кольцо измерения'),('stone_amulet','Амулет камня'),('end_pearl','Жемчужина Края'),('forest_seed','Семя леса'),('pharaoh_scarab','Скарабей фараона'),('lich_phylactery','Филактерия лича'),('shadow_shard','Осколок тени'),('quantum_wings','Крылья ада')]),
- ('Книги и яйца',[('quantum_atlas','Квантовый атлас'),('traveler_journal','Дневник путешественника'),('teleport_scroll','Свиток телепорта'),('teleport_stone','Телепорт-камень'),('quantum_zombie_spawn_egg','Яйцо зомби'),('quantum_skeleton_spawn_egg','Яйцо скелета'),('quantum_creeper_spawn_egg','Яйцо крипера'),('quantum_silverfish_spawn_egg','Яйцо чешуйницы')])]
+ ('Книги и камень',[('quantum_atlas','Квантовый атлас'),('traveler_journal','Дневник путешественника'),('teleport_scroll','Свиток телепорта'),('teleport_stone','Телепорт-камень')])]
 N=24
 if __name__=='__main__':
     OUT=sys.argv[1]; n=sys.argv[2]
