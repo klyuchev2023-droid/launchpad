@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -50,6 +53,19 @@ jobs:
           cat *refmap*.json 2>/dev/null || true
           javap -v -p com/eternalsnow/mixin/ItemRendererMixin.class | grep -q 'method_' \
             || grep -q ItemRendererMixin *refmap*.json
+
+      - name: Выложить готовый мод на страницу загрузки
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JAR=$(ls build/libs/*.jar | grep -v -e sources -e dev | head -n 1)
+          VERSION=$(unzip -p "$JAR" fabric.mod.json | jq -r .version)
+          cp "$JAR" "eternalsnow-$VERSION.jar"
+          gh release view "v$VERSION" >/dev/null 2>&1 \
+            || gh release create "v$VERSION" --target "$GITHUB_SHA" --latest \
+                 --title "Мод eternalsnow $VERSION" --notes "Скачай jar ниже и положи в папку mods."
+          gh release upload "v$VERSION" "eternalsnow-$VERSION.jar" --clobber
 
       - uses: actions/upload-artifact@v4
         with:
