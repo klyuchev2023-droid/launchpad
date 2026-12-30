@@ -54,6 +54,9 @@ jobs:
           javap -v -p com/eternalsnow/mixin/ItemRendererMixin.class | grep -q 'method_' \
             || grep -q ItemRendererMixin *refmap*.json
 
+      - name: Проверка на настоящем сервере
+        run: bash .github/smoke.sh
+
       - name: Выложить готовый мод на страницу загрузки
         if: github.ref == 'refs/heads/main'
         env:
