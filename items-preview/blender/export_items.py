@@ -23,7 +23,7 @@ def rgba(o):
     c,a,g=parse(o.data.materials[0]); return struct.pack('>BBBBB',c>>16,(c>>8)&255,c&255,a,g)
 
 # ---- предметы ----
-NAMES=[n for _,l in I.LIST for n,_ in l]+['hook','grapple_rod_cast']
+NAMES=[n for _,l in I.LIST for n,_ in l]+['hook','grapple_rod_cast','arena_stone']
 data=struct.pack('>i',len(NAMES)); total=0
 for n in NAMES:
     reset(); s=empty('s'); I.P=s

@@ -5,11 +5,11 @@ from lib import *
 import mathutils
 import items3d as I
 from PIL import Image
-RES=sys.argv[1]; A=RES+'/assets/eternalsnow'
+RES=sys.argv[1]; NAME=sys.argv[2]; A=RES+'/assets/eternalsnow'
 reset(); s=empty('s'); I.P=s
 _ring=I.ring   # в блоке повороты только по 22.5 градуса, поэтому кольца из 16 частей
 I.ring=lambda x,y,z,R,t,c,n=16,g=False,flat=False: _ring(x,y,z,R,t,c,16,g,flat)
-I.teleport_stone(); bpy.context.view_layer.update()
+getattr(I,NAME)(); bpy.context.view_layer.update()
 ms=[]; st=[s]
 while st:
     o=st.pop(0); st+=list(o.children)
@@ -29,7 +29,7 @@ for i,(c,g) in enumerate(colors):
         for y in range(16):
             d=rnd.choice((-9,-4,0,0,0,4,9))
             img.putpixel((i%4*16+x,i//4*16+y),tuple(max(0,min(255,((c>>sh)&255)+d)) for sh in (16,8,0))+(255,))
-img.save(A+'/textures/block/teleport_stone_3d.png')
+img.save(A+'/textures/block/%s_3d.png'%NAME)
 def fit(V):
     """бокс + один поворот на 0, ±22.5 или ±45 градусов, самый близкий к настоящему"""
     cen=(V[0]+V[6])/2; best=None
@@ -55,14 +55,14 @@ for col,V in boxes:
     if col[1]: el['shade']=False
     parts[part].append(el)
 for part,els in parts.items():
-    json.dump({'ambientocclusion':False,'textures':{'c':'eternalsnow:block/teleport_stone_3d','particle':'eternalsnow:block/teleport_stone_'+part},'elements':els},
-              open(A+'/models/block/teleport_stone_%s.json'%part,'w'),separators=(',',':'))
+    json.dump({'ambientocclusion':False,'textures':{'c':'eternalsnow:block/%s_3d'%NAME,'particle':'eternalsnow:block/%s_%s'%(NAME,part)},'elements':els},
+              open(A+'/models/block/%s_%s.json'%(NAME,part),'w'),separators=(',',':'))
     print(part,len(els))
 # проверочный рендер из того, что записано в json
 reset(); r=root(); r.scale=(1,1,1); r.rotation_euler=(math.pi/2,0,0)
-pal=bpy.data.images.load(A+'/textures/block/teleport_stone_3d.png'); mats={g:material(pal,g) for g in (False,True)}
+pal=bpy.data.images.load(A+'/textures/block/%s_3d.png'%NAME); mats={g:material(pal,g) for g in (False,True)}
 for part,dy,dx in (('bottom',0,0),('top',16,0),('bottom',0,28),('top',16,28)):
-    for el in json.load(open(A+'/models/block/teleport_stone_%s.json'%part))['elements']:
+    for el in json.load(open(A+'/models/block/%s_%s.json'%(NAME,part)))['elements']:
         f,t=el['from'],el['to']
         V=[mathutils.Vector(((f,t)[a][0],(f,t)[b][1],(f,t)[c][2])) for a,b,c in ((0,0,0),(1,0,0),(1,1,0),(0,1,0),(0,0,1),(1,0,1),(1,1,1),(0,1,1))]
         if 'rotation' in el:
@@ -73,4 +73,4 @@ for part,dy,dx in (('bottom',0,0),('top',16,0),('bottom',0,28),('top',16,28)):
         u=el['faces']['north']['uv']; q=[(u[0]/16,1-u[3]/16),(u[2]/16,1-u[3]/16),(u[2]/16,1-u[1]/16),(u[0]/16,1-u[1]/16)]
         F=[(0,1,2,3),(5,4,7,6),(4,0,3,7),(1,5,6,2),(4,5,1,0),(3,2,6,7)]
         mesh('e',V,[x[::-1] for x in F],[q]*6,mats[el.get('shade') is False],r)
-camera((22,0,16),100,54,0,14,(900,640)); render('/home/claude/work/vf/block.png')
+camera((22,0,16),100,54,0,14,(900,640)); render('/home/claude/work/vf/%s.png'%NAME)
