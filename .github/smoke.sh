@@ -25,11 +25,29 @@ for x in -96 -64 -32 0 32 64; do
   echo "execute in eternalsnow:abyss run fill $x 30 0 $((x+31)) 157 7 minecraft:stone replace minecraft:deepslate" >&3
 done
 sleep 10
+# постройки: каждая должна ставиться и находиться в мире
+echo "forceload add -48 -48 47 47" >&3
+sleep 30
+STRUCTS="abandoned_fortress ice_tower labyrinth snow_village sunken_temple sky_islands"
+for n in $STRUCTS; do
+  echo "place structure eternalsnow:$n -16 100 -16" >&3
+  sleep 3
+  echo "locate structure eternalsnow:$n" >&3
+  sleep 8
+done
+for b in eternal_winter glowing_forest crystal_caves; do
+  echo "locate biome eternalsnow:$b" >&3
+  sleep 10
+done
+sleep 20
 echo stop >&3
 wait $PID || true
 grep -E 'Successfully filled|No blocks|not loaded|Unknown|Incorrect' log.txt || true
-if grep -E "Failed to load datapacks|Couldn't parse|Parsing error|Failed to parse|Encountered an unexpected exception|Missing element|Unbound values" log.txt; then
+if grep -E "Failed to load datapacks|Couldn't parse|Parsing error|Failed to parse|Encountered an unexpected exception|Missing element|Unbound values|Feature order cycle|Mixin apply failed" log.txt; then
   grep -E -B3 -A20 'ERROR|Exception' log.txt | head -n 200; exit 1
 fi
 grep -q 'Successfully filled' log.txt || { tail -n 80 log.txt; echo "В бездне не появились острова"; exit 1; }
+grep -E 'Generated structure|The nearest|Could not|Failed to|no element' log.txt || true
+[ "$(grep -c 'Generated structure' log.txt)" -ge 6 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
+[ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 9 ] || { echo "Не всё находится в мире"; exit 1; }
 echo "Проверка сервера пройдена"
