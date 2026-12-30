@@ -1,7 +1,7 @@
 """Показ мобов с HD-текстурами (рендер в Blender)."""
 import math, bpy, mathutils, sys
 from PIL import Image, ImageDraw, ImageFont
-import hdpaint as hp, mobs, quantum_tex as q, hd_mobs
+import hdpaint as hp, mobs, quantum_tex as q, hd_mobs, crisp
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 24)
 
 def render(faces, tex_path, W, H, size=(420, 460), az=32, el=14, out='/tmp/claude-0/show/_m.png'):
@@ -16,7 +16,8 @@ def render(faces, tex_path, W, H, size=(420, 460), az=32, el=14, out='/tmp/claud
     mr = N('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -.3; mr.inputs['To Min'].default_value = .55; mr.inputs['To Max'].default_value = 1.12
     L(dot.outputs['Value'], mr.inputs['Value'])
     em = N('ShaderNodeEmission'); L(t.outputs['Color'], em.inputs['Color']); L(mr.outputs['Result'], em.inputs['Strength'])
-    o = N('ShaderNodeOutputMaterial'); L(em.outputs[0], o.inputs[0])
+    tr = N('ShaderNodeBsdfTransparent'); mx = N('ShaderNodeMixShader'); L(t.outputs['Alpha'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2])
+    o = N('ShaderNodeOutputMaterial'); L(mx.outputs[0], o.inputs[0])
     verts, polys, uvs = [], [], []
     for (u, v, w, h), c, *_ in faces:
         n = len(verts); verts += [(-p[0], p[2], 24 - p[1]) for p in c]
@@ -49,12 +50,14 @@ if __name__ == '__main__':
     for name, label in (('abyss_golem', 'Голем бездны'), ('abyss_hound', 'Зверь бездны'), ('abyss_eye', 'Око бездны')):
         cls, parts = mobs.MOBS[name]; uv, W = mobs.pack(parts); faces = []; i = 0
         for p in parts:
+            if p['name'].startswith('orbit'): p['rot'] = (0, int(p['name'][-1]) * 1.5708 + .8, 0)
+        for p in parts:
             for c in p['cubes']:
                 cs = [hd_mobs.posed(parts, p, q_) for q_ in hp.corners(*c[:6])]
                 faces += hp.boxfaces(cs, uv[i], tuple(math.ceil(v) for v in c[3:6]), c[6]); i += 1
         items.append((label, render(faces, mobs.T + name + '.png', W, W)))
     for name, label, parts, H in (('quantum_zombie', 'Квантовый зомби', q.zm, 64), ('quantum_skeleton', 'Квантовый скелет', q.sk, 32),
-                                  ('quantum_creeper', 'Квантовый крипер', q.cr, 32), ('quantum_silverfish', 'Квантовая чешуйница', q.sf, 32)):
+                                  ('quantum_creeper', 'Квантовый крипер', q.cr, 32), ('quantum_silverfish', 'Квантовая чешуйница', q.sf + crisp.fins(), 32)):
         faces = []
         for p in parts:
             x, y, z, w, h, d = p['cubes'][0][:6]
