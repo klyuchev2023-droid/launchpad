@@ -40,6 +40,14 @@ for b in eternal_winter glowing_forest crystal_caves; do
   sleep 10
 done
 sleep 20
+# содержимое бездны
+for n in abyss_citadel abyss_tower abyss_ruins abyss_crystal; do
+  echo "execute in eternalsnow:abyss run place structure eternalsnow:$n 0 80 0" >&3
+  sleep 4
+  echo "execute in eternalsnow:abyss run locate structure eternalsnow:$n" >&3
+  sleep 6
+done
+sleep 10
 echo stop >&3
 wait $PID || true
 grep -E 'Successfully filled|No blocks|not loaded|Unknown|Incorrect' log.txt || true
@@ -48,6 +56,6 @@ if grep -E "Failed to load datapacks|Couldn't parse|Parsing error|Failed to pars
 fi
 grep -q 'Successfully filled' log.txt || { tail -n 80 log.txt; echo "В бездне не появились острова"; exit 1; }
 grep -E 'Generated structure|The nearest|Could not|Failed to|no element' log.txt || true
-[ "$(grep -c 'Generated structure' log.txt)" -ge 6 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
-[ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 9 ] || { echo "Не всё находится в мире"; exit 1; }
+[ "$(grep -c 'Generated structure' log.txt)" -ge 10 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
+[ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 13 ] || { echo "Не всё находится в мире"; exit 1; }
 echo "Проверка сервера пройдена"

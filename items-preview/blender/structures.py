@@ -57,7 +57,8 @@ class T:
         s.set(x, y, z, 'chest[facing=%s,waterlogged=%s]' % (facing, 'true' if water else 'false'),
               {'id': 'minecraft:chest', 'LootTable': 'eternalsnow:chests/' + table})
     def spawner(s, x, y, z, mob):
-        s.set(x, y, z, 'spawner', {'id': 'minecraft:mob_spawner', 'SpawnData': {'entity': {'id': mc(mob)}},
+        s.set(x, y, z, 'spawner', {'id': 'minecraft:mob_spawner', 'SpawnData': {'entity': mob if isinstance(mob, dict) else {'id': mc(mob)},
+                                   'custom_spawn_rules': {'block_light_limit': [0, 15], 'sky_light_limit': [0, 15]}},
                                    'MaxNearbyEntities': 6, 'RequiredPlayerRange': 14, 'SpawnCount': 3,
                                    'MinSpawnDelay': 200, 'MaxSpawnDelay': 600})
     def entity(s, x, y, z, nbt): s.e.append(((x, y, z), nbt))
