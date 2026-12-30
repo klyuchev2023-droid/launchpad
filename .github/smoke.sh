@@ -22,7 +22,7 @@ echo "execute in eternalsnow:abyss run forceload add -96 -96 95 95" >&3
 sleep 60
 # сколько камня бездны сгенерировалось (заодно проверка, что острова есть)
 for x in -96 -64 -32 0 32 64; do
-  echo "execute in eternalsnow:abyss run fill $x 30 0 $((x+31)) 157 7 minecraft:stone replace minecraft:deepslate" >&3
+  echo "execute in eternalsnow:abyss run fill $x 30 0 $((x+31)) 157 7 minecraft:stone replace eternalsnow:abyss_stone" >&3
 done
 sleep 10
 # постройки: каждая должна ставиться и находиться в мире
