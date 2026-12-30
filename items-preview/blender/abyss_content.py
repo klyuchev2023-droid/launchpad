@@ -4,6 +4,21 @@ exec(open('/home/claude/work/sc/structures.py').read().split('# ---------- за�
 rnd = random.Random(11)
 M = 'eternalsnow:'
 
+# свои блоки вместо ванильных во всех постройках бездны
+SWAP = {'polished_blackstone_bricks': 'abyss_bricks', 'cracked_polished_blackstone_bricks': 'abyss_cracked_bricks', 'deepslate_tiles': 'abyss_tiles',
+        'cracked_deepslate_tiles': 'abyss_cracked_bricks', 'gilded_blackstone': 'abyss_lamp', 'blackstone': 'abyss_stone', 'deepslate': 'abyss_stone',
+        'crying_obsidian': 'abyss_crystal_block', 'obsidian': 'abyss_tiles', 'purpur_block': 'abyss_pillar', 'purpur_pillar': 'abyss_pillar',
+        'polished_blackstone': 'abyss_tiles', 'polished_blackstone_brick_wall': 'abyss_bricks', 'purple_stained_glass': 'abyss_leaves',
+        'sea_lantern': 'abyss_lamp', 'shroomlight': 'abyss_lamp', 'soul_lantern': 'abyss_lamp', 'end_rod': 'abyss_cluster',
+        'amethyst_block': 'abyss_crystal_block', 'polished_deepslate_slab': 'abyss_tiles', 'soul_soil': 'abyss_soil', 'sculk': 'abyss_grass'}
+_set = T.set
+def _swap_set(self, x, y, z, st, nbt=None):
+    name = st.split('[')[0].replace('minecraft:', '')
+    if name in SWAP:
+        st = M + SWAP[name] + ('[axis=y]' if SWAP[name] == 'abyss_pillar' else '')
+    _set(self, x, y, z, st, nbt)
+T.set = _swap_set
+
 loot('abyss', (4, 7), [('diamond', 14, 1, 3), (M + 'quantum_ingot', 14, 1, 3), ('ender_pearl', 12, 2, 5), ('crying_obsidian', 10, 2, 5),
     ('golden_apple', 8, 1, 2), (M + 'teleport_scroll', 6, 1, 2), ('experience_bottle', 10, 3, 9), ('netherite_scrap', 3, 1, 1)])
 loot('abyss_vault', (7, 10), [('diamond', 18, 3, 7), (M + 'quantum_ingot', 18, 3, 6), ('netherite_scrap', 10, 1, 3), (M + 'stone_heart', 6, 1, 1),
@@ -64,7 +79,7 @@ def citadel():
     for x, z in ((14, 14), (34, 14), (14, 34), (34, 34)):
         t.fill(x, y + 1, z, x, y + 7, z, 'purpur_pillar[axis=y]'); t.set(x, y + 8, z, 'shroomlight')
     t.entity(c, y + 1, c, {'id': M + 'abyss_keeper', 'PersistenceRequired': True})
-    for x, z, g in ((13, 24, KNIGHT), (35, 24, KNIGHT), (24, 13, ARCHER), (24, 35, BRUTE)): t.spawner(x, y + 1, z, g)
+    for x, z, g in ((13, 24, M + 'abyss_golem'), (35, 24, M + 'abyss_golem'), (24, 13, M + 'abyss_eye'), (24, 35, M + 'abyss_hound')): t.spawner(x, y + 1, z, g)
     # сокровищницы в углах двора
     for x, z in ((12, 18), (36, 18), (12, 30), (36, 30)):
         t.chest(x, y + 1, z, 'abyss_vault'); t.set(x, y + 1, z - 1, 'soul_lantern[hanging=false]'); t.set(x, y + 1, z + 1, 'soul_lantern[hanging=false]')
@@ -76,7 +91,7 @@ def tower():
     t = T(); c = 8; y = 8
     t.fill(1, y + 1, 1, 15, y + 25, 15, 'air')
     base(t, c, 7, y, 'blackstone')
-    mobs = [BRUTE, ARCHER, KNIGHT]
+    mobs = [M + 'abyss_hound', M + 'abyss_eye', M + 'abyss_golem']
     for f in range(3):
         a = y + f * 7
         t.walls(4, a + 1, 4, 12, a + 6, 12, lambda: rnd.choices(['obsidian', 'crying_obsidian', 'purpur_block'], [60, 12, 28])[0])
@@ -117,7 +132,7 @@ def crystal(name, mat, glow):
                         t.set(x, y + 1 + k, z, glow if d < .8 and k % 3 == 1 else mat)
     t.save(name)
 
-citadel(); tower(); ruins('abyss_ruins', KNIGHT); ruins('abyss_ruins_2', ARCHER)
+citadel(); tower(); ruins('abyss_ruins', M + 'abyss_hound'); ruins('abyss_ruins_2', M + 'abyss_eye')
 crystal('abyss_crystal', 'amethyst_block', 'sea_lantern'); crystal('abyss_crystal_2', 'purple_stained_glass', 'shroomlight')
 
 def floating(name, spacing, sep, salt, lo, hi, variants=None):

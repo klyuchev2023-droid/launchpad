@@ -48,6 +48,12 @@ for n in abyss_citadel abyss_tower abyss_ruins abyss_crystal; do
   sleep 6
 done
 sleep 10
+# мобы бездны и портал
+for n in abyss_golem abyss_hound abyss_eye abyss_portal; do
+  echo "execute in eternalsnow:abyss run summon eternalsnow:$n 0 100 0" >&3
+  sleep 3
+done
+sleep 10
 echo stop >&3
 wait $PID || true
 grep -E 'Successfully filled|No blocks|not loaded|Unknown|Incorrect' log.txt || true
@@ -58,4 +64,5 @@ grep -q 'Successfully filled' log.txt || { tail -n 80 log.txt; echo "В безд
 grep -E 'Generated structure|The nearest|Could not|Failed to|no element' log.txt || true
 [ "$(grep -c 'Generated structure' log.txt)" -ge 10 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
 [ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 13 ] || { echo "Не всё находится в мире"; exit 1; }
+[ "$(grep -c 'Summoned new' log.txt)" -ge 4 ] || { tail -n 80 log.txt; echo "Не все мобы призвались"; exit 1; }
 echo "Проверка сервера пройдена"
