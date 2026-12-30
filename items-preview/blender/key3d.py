@@ -11,22 +11,20 @@ for i, n in enumerate(names):
 tex.save(A + 'textures/item/abyss_key_3d.png')
 B = []
 def box(x0, y0, x1, y1, t, col): B.append(((x0, y0, 8 - t / 2), (x1, y1, 8 + t / 2), col))
-# кольцо
-box(6, 14.5, 10, 16, 3, 'light'); box(6, 7, 10, 8.5, 3, 'dark')
-box(3.5, 9.5, 5, 13.5, 3, 'purple'); box(11, 9.5, 12.5, 13.5, 3, 'purple')
-box(4.5, 13.5, 6, 15, 3, 'light'); box(10, 13.5, 11.5, 15, 3, 'purple')
-box(4.5, 8, 6, 9.5, 3, 'purple'); box(10, 8, 11.5, 9.5, 3, 'dark')
-# золотая оправа и глаз
-box(6, 13.5, 10, 14.5, 3.5, 'gold2'); box(6, 8.5, 10, 9.5, 3.5, 'gold')
-box(5, 9.5, 6, 13.5, 3.5, 'gold'); box(11 - 1, 9.5, 11, 13.5, 3.5, 'gold')
-box(6, 9.5, 10, 13.5, 4, 'teal'); box(6.75, 10.25, 9.25, 12.75, 4.5, 'teal2')
-box(7.6, 10, 8.4, 13, 5, 'pupil'); box(6.4, 12.2, 7.2, 13, 5.2, 'white')
-# шипы на кольце
-box(7.25, 16, 8.75, 17, 2, 'gold'); box(2.5, 10.75, 3.5, 12.25, 2, 'gold'); box(12.5, 10.75, 13.5, 12.25, 2, 'gold')
-# стержень, ободки, бородка
-box(7, -0.5, 9, 7, 2, 'purple'); box(6.5, 5.75, 9.5, 7, 3, 'gold'); box(6.6, 4.5, 9.4, 5, 2.8, 'gold2')
-box(9, 0, 12, 1.25, 1.6, 'purple'); box(11, 1.25, 12, 2.25, 1.6, 'light'); box(9, 2.75, 11, 4, 1.6, 'purple')
-box(7.4, -1.5, 8.6, -0.5, 1.4, 'gold')
+# кольцо: тонкий обод с дыркой внутри
+box(6.5, 15, 9.5, 16, 1, 'light'); box(6.5, 8, 9.5, 9, 1, 'dark')
+box(4.5, 10.5, 5.5, 13.5, 1, 'light'); box(10.5, 10.5, 11.5, 13.5, 1, 'purple')
+box(5.5, 13.5, 6.5, 15, 1, 'light'); box(9.5, 13.5, 10.5, 15, 1, 'purple')
+box(5.5, 9, 6.5, 10.5, 1, 'purple'); box(9.5, 9, 10.5, 10.5, 1, 'dark')
+# глаз в середине на тонких держателях
+box(7.75, 13.25, 8.25, 15, 0.6, 'gold'); box(7.75, 9, 8.25, 10.75, 0.6, 'gold')
+box(6.75, 10.75, 9.25, 13.25, 1.1, 'teal'); box(7.25, 11.25, 8.75, 12.75, 1.2, 'teal2')
+box(7.8, 10.9, 8.2, 13.1, 1.3, 'pupil'); box(7.0, 12.5, 7.5, 13.0, 1.35, 'white')
+box(7.5, 16, 8.5, 16.8, 0.8, 'gold')
+# тонкий стержень, ободки, бородка
+box(7.5, -0.5, 8.5, 8, 0.9, 'purple'); box(7, 7, 9, 8, 1.3, 'gold'); box(7.15, 5.75, 8.85, 6.25, 1.2, 'gold2')
+box(8.5, 0, 10.75, 0.8, 0.8, 'purple'); box(10, 0.8, 10.75, 1.6, 0.8, 'light'); box(8.5, 2.2, 10, 3, 0.8, 'purple')
+box(7.6, -1.3, 8.4, -0.5, 0.7, 'gold')
 
 FACES = {'north': lambda a, b: [(b[0], b[1], a[2]), (a[0], b[1], a[2]), (a[0], a[1], a[2]), (b[0], a[1], a[2])],
          'south': lambda a, b: [(a[0], b[1], b[2]), (b[0], b[1], b[2]), (b[0], a[1], b[2]), (a[0], a[1], b[2])],
@@ -39,10 +37,10 @@ for a, b, col in B:
     i = names.index(col); uv = [i % 4 * 4 + 1, i // 4 * 4 + 1, i % 4 * 4 + 3, i // 4 * 4 + 3]
     els.append({'from': list(a), 'to': list(b), 'faces': {f: {'uv': uv, 'texture': '#k'} for f in FACES}})
 def d(r, t, s): return {'rotation': r, 'translation': t, 'scale': [s, s, s]}
-GUI = [20, -30, 45]
+GUI = [10, -20, 45]
 model = {'textures': {'k': 'eternalsnow:item/abyss_key_3d', 'particle': 'eternalsnow:item/abyss_key_3d'}, 'gui_light': 'side',
          'elements': els, 'display': {
-             'gui': d(GUI, [0, 0, 0], 0.9),
+             'gui': d(GUI, [0, 0, 0], 0.95),
              'thirdperson_righthand': d([0, -90, -170], [0, 4, 0.5], 0.75), 'thirdperson_lefthand': d([0, 90, 170], [0, 4, 0.5], 0.75),
              'firstperson_righthand': d([0, -90, 160], [1.13, 3.2, 1.13], 0.6), 'firstperson_lefthand': d([0, 90, -160], [1.13, 3.2, 1.13], 0.6),
              'ground': d([0, 0, 0], [0, 2, 0], 0.5), 'fixed': d([0, 180, 45], [0, 0, 0], 0.9)}}
@@ -74,5 +72,5 @@ def render(r, scale, S=640):
     for _, pts, c in sorted(polys, key=lambda t: t[0]): g.polygon(pts, fill=c)
     return im
 out = Image.new('RGB', (1300, 640), (90, 90, 90))
-out.paste(render(GUI, 0.9), (0, 0)); out.paste(render([10, 40, 0], 0.85), (660, 0))
+out.paste(render(GUI, 0.95), (0, 0)); out.paste(render([10, 40, 0], 0.85), (660, 0))
 out.save('/tmp/claude-0/show/Ключ бездны 3D.png')
