@@ -53,9 +53,9 @@ for n in abyss_house abyss_camp abyss_well abyss_lake; do
   echo "execute in eternalsnow:abyss run place structure eternalsnow:$n 0 90 0" >&3
   sleep 4
 done
-echo "execute in eternalsnow:abyss run fill -2 119 -2 2 119 2 eternalsnow:abyss_grass" >&3
+echo "execute in eternalsnow:abyss run fill -2 199 -2 2 199 2 eternalsnow:abyss_grass" >&3
 sleep 2
-echo "execute in eternalsnow:abyss run place feature eternalsnow:verdant_tree 0 120 0" >&3
+echo "execute in eternalsnow:abyss run place feature eternalsnow:verdant_tree 0 200 0" >&3
 sleep 4
 # мобы бездны и портал
 for n in abyss_golem abyss_hound abyss_eye abyss_portal abyss_cow abyss_sheep abyss_pig abyss_chicken; do
