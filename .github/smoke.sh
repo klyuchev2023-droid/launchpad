@@ -64,7 +64,14 @@ for n in abyss_golem abyss_hound abyss_eye abyss_portal abyss_cow abyss_sheep ab
 done
 sleep 10
 echo stop >&3
-wait $PID || true
+if ! timeout 150 tail --pid=$PID -f /dev/null; then
+  echo "=== Сервер завис. Стек потоков ==="
+  jstack $PID | grep -A40 -E '"Server thread"|"Worker-Main' | head -n 150 || true
+  echo "=== Конец журнала ==="
+  grep -v '^\s*at ' log.txt | tail -n 80
+  kill -9 $PID
+  exit 1
+fi
 grep -E 'Successfully filled|No blocks|not loaded|Unknown|Incorrect' log.txt || true
 if grep -E "Failed to load datapacks|Couldn't parse|Parsing error|Failed to parse|Encountered an unexpected exception|Missing element|Unbound values|Feature order cycle|Mixin apply failed" log.txt; then
   grep -E -B3 -A20 'ERROR|Exception' log.txt | head -n 200; exit 1
