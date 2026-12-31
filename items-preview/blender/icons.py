@@ -1,0 +1,6 @@
+from PIL import Image,ImageDraw
+import os
+IDS='''teleport_scythe flight_sword storm_blade frost_blade shadow_dagger forest_staff quantum_pickaxe quantum_shield grapple_rod grapple_anchor obsidian_stick summon_whistle
+teleport_ingot quantum_ingot infinite_ingot shadow_ingot void_dust star_shard echo_crystal stone_heart blizzard_heart ice_heart frost_charm ember_drop
+void_ring dimension_ring stone_amulet end_pearl forest_seed pharaoh_scarab lich_phylactery shadow_shard quantum_atlas traveler_journal teleport_scroll teleport_stone quantum_wings
+quantum_zombie_spawn_egg quantum_skeleton_spawn_egg quantum_creeper_spawn_egg quantum_silverfish_spawn_egg'''.split()
