@@ -91,8 +91,8 @@ def make(boss_name, boss, root, order, idle):
         if part is torso:
             c.k(torso, 14, loc=(0, 14, 0), rot=(.9, -1.2, 0), ease=BACK)
             c.k(torso, 24, loc=(0, 5, -2), rot=(.55, 0, 0), ease=OUT)
-            c.k(torso, 30, loc=(0, -3.5, 1), rot=(-.32, 0, 0), ease=BACK)
-            c.k(torso, 34, loc=(0, -3, 1), rot=(-.28, 0, 0))
+            c.k(torso, 30, loc=(0, -3.5 if fly else 0, 1), rot=(-.32, 0, 0), ease=BACK)
+            c.k(torso, 34, loc=(0, -3 if fly else 0, 1), rot=(-.28, 0, 0))
             c.k(torso, 39, loc=(0, 0, 0), rot=(0, 0, 0))
         else:
             c.k(part, start, loc=(b[0] * 3, 20, b[2] * 3), scale=.05, ease=OUT)
@@ -112,7 +112,7 @@ def make(boss_name, boss, root, order, idle):
 
     # 3. удар: долгий замах, резкий удар на 27-м кадре, отдача
     def pose(f, t_loc, t_rot, arm=None, hd=None, ease=SMOOTH, leg=None, fl=None):
-        if not fly and t_loc[1] < 0: t_loc = (t_loc[0], t_loc[1] * .4, t_loc[2])   # пешие боссы не отрываются от ног
+        if not fly and t_loc[1] < 0: t_loc = (t_loc[0], 1.6, t_loc[2])   # чуть ниже, чтобы не было щели у пояса   # пешие боссы не отрываются от ног
         c.k(torso, f, loc=t_loc, rot=t_rot, ease=ease)
         if head: c.k(head, f, rot=hd or (0, 0, 0), ease=ease)
         for a in arms:
