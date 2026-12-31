@@ -48,8 +48,17 @@ for n in abyss_citadel abyss_tower abyss_ruins abyss_crystal; do
   sleep 6
 done
 sleep 10
+# новые постройки и дерево
+for n in abyss_house abyss_camp abyss_well; do
+  echo "execute in eternalsnow:abyss run place structure eternalsnow:$n 0 90 0" >&3
+  sleep 4
+done
+echo "execute in eternalsnow:abyss run fill -2 119 -2 2 119 2 eternalsnow:abyss_grass" >&3
+sleep 2
+echo "execute in eternalsnow:abyss run place feature eternalsnow:verdant_tree 0 120 0" >&3
+sleep 4
 # мобы бездны и портал
-for n in abyss_golem abyss_hound abyss_eye abyss_portal; do
+for n in abyss_golem abyss_hound abyss_eye abyss_portal abyss_cow abyss_sheep abyss_pig abyss_chicken; do
   echo "execute in eternalsnow:abyss run summon eternalsnow:$n 0 100 0" >&3
   sleep 3
 done
@@ -61,8 +70,9 @@ if grep -E "Failed to load datapacks|Couldn't parse|Parsing error|Failed to pars
   grep -E -B3 -A20 'ERROR|Exception' log.txt | head -n 200; exit 1
 fi
 grep -q 'Successfully filled' log.txt || { tail -n 80 log.txt; echo "В бездне не появились острова"; exit 1; }
-grep -E 'Generated structure|The nearest|Could not|Failed to|no element' log.txt || true
-[ "$(grep -c 'Generated structure' log.txt)" -ge 10 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
+grep -E 'Placed|Failed to place|Generated structure|The nearest|Could not|Failed to|no element' log.txt || true
+[ "$(grep -c 'Generated structure' log.txt)" -ge 13 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
 [ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 13 ] || { echo "Не всё находится в мире"; exit 1; }
-[ "$(grep -c 'Summoned new' log.txt)" -ge 4 ] || { tail -n 80 log.txt; echo "Не все мобы призвались"; exit 1; }
+[ "$(grep -c 'Summoned new' log.txt)" -ge 8 ] || { tail -n 80 log.txt; echo "Не все мобы призвались"; exit 1; }
+grep -q 'Placed "eternalsnow:verdant_tree"' log.txt || { tail -n 80 log.txt; echo "Дерево не выросло"; exit 1; }
 echo "Проверка сервера пройдена"
