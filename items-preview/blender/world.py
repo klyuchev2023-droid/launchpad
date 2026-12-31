@@ -266,7 +266,7 @@ def beast(parts):
     for p in out:
         cu = p['cubes'][0]
         cs = [hd_mobs.posed(out, p, v) for v in hp.corners(*cu)]
-        faces += [(f, (p['name'], s)) for f, s in zip(hp.boxfaces(cs, p['uv'][0], cu[3:], 'b', p['name'].startswith('saddle')), crisp.SIDES)]
+        faces += [(f, (p['name'], s)) for f, s in zip(hp.boxfaces(cs, p['uv'][0], cu[3:], 'b', p['name'].startswith(('saddle', 'legf'))), crisp.SIDES)]
     return faces
 H90 = math.pi / 2
 def eyes(f, xs, y, c):
@@ -406,8 +406,8 @@ crisp.assemble(64, 32, beast([P('foot0', (26, 24), (-1, 5.5, -3.7, 2, 1, 7), (3,
 crisp.assemble(48, 32, beast([P('head', (1, 5), (-3, -2, -5, 8, 6, 6), (-1, 16.5, -3)), P('ear0', (8, 1), (-3, -4, -4, 2, 2, 1), (-1, 16.5, -3)),
     P('ear1', (15, 1), (3, -4, -4, 2, 2, 1), (-1, 16.5, -3)), P('nose', (6, 18), (-1, 2.01, -8, 4, 2, 3), (-1, 16.5, -3)),
     P('body', (24, 15), (-3, 3.999, -3.5, 6, 11, 6), (0, 16, -6), H90), P('tail', (30, 0), (-2, 0, -1, 4, 9, 5), (0, 17, 8), H90),
-    P('leg0', (13, 24), (2, .5, -1, 2, 6, 2), (-5, 17.5, 7)), P('leg1', (4, 24), (2, .5, -1, 2, 6, 2), (-1, 17.5, 7)),
-    P('leg2', (13, 24), (2, .5, -1, 2, 6, 2), (-5, 17.5, 0)), P('leg3', (4, 24), (2, .5, -1, 2, 6, 2), (-1, 17.5, 0))]), fox, 'abyss_fox', '_glow')
+    P('legf0', (13, 24), (2, .5, -1, 2, 6, 2), (-5, 17.5, 7)), P('legf1', (4, 24), (2, .5, -1, 2, 6, 2), (-1, 17.5, 7)),
+    P('legf2', (13, 24), (2, .5, -1, 2, 6, 2), (-5, 17.5, 0)), P('legf3', (4, 24), (2, .5, -1, 2, 6, 2), (-1, 17.5, 0))]), fox, 'abyss_fox', '_glow')
 for n, ru, en in (('abyss_horse', 'Лошадь бездны', 'Abyss Horse'), ('abyss_wolf', 'Волк бездны', 'Abyss Wolf'), ('abyss_rabbit', 'Кролик бездны', 'Abyss Rabbit'), ('abyss_fox', 'Лиса бездны', 'Abyss Fox')):
     item(n + '_spawn_egg', {'parent': 'minecraft:item/template_spawn_egg'})
     for i, lang in enumerate(('ru_ru', 'en_us')):
