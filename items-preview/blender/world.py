@@ -439,3 +439,4 @@ for i, lang in enumerate(('ru_ru', 'en_us')):
                  ('entity.eternalsnow.emerald_lord', ('Изумрудный владыка', 'Emerald Lord'))): d[k] = v[i]
     w(p, d)
 print('animals ok')
+exec(open('/home/claude/work/sc/animals_mc.py').read(), {'__name__': 'animals_mc'})

@@ -48,7 +48,9 @@ def shot(name):
     bpy.ops.render.render(write_still=True)
     return Image.open('/tmp/claude-0/show/_a.png').convert('RGBA')
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 24)
-out = Image.new('RGBA', (1680, 460), (58, 40, 108, 255))
-for i, (n, label) in enumerate((('abyss_horse', 'Лошадь'), ('abyss_wolf', 'Волк'), ('abyss_rabbit', 'Кролик'), ('abyss_fox', 'Лиса'))):
-    out.alpha_composite(shot(n), (i * 420, 0)); ImageDraw.Draw(out).text((i * 420 + 210, 440), label, font=F, fill=(255, 255, 255), anchor='mm')
-out.save('/tmp/claude-0/show/Новые животные.png')
+out = Image.new('RGBA', (1680, 920), (58, 40, 108, 255))
+for i, (n, label) in enumerate((('abyss_cow', 'Корова'), ('abyss_sheep', 'Овца'), ('abyss_pig', 'Свинья'), ('abyss_chicken', 'Курица'),
+                                  ('abyss_horse', 'Лошадь'), ('abyss_wolf', 'Волк'), ('abyss_rabbit', 'Кролик'), ('abyss_fox', 'Лиса'))):
+    x, y = i % 4 * 420, i // 4 * 460
+    out.alpha_composite(shot(n), (x, y)); ImageDraw.Draw(out).text((x + 210, y + 440), label, font=F, fill=(255, 255, 255), anchor='mm')
+out.save('/tmp/claude-0/show/Животные бездны.png')
