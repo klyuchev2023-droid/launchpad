@@ -266,7 +266,7 @@ def beast(parts):
     for p in out:
         cu = p['cubes'][0]
         cs = [hd_mobs.posed(out, p, v) for v in hp.corners(*cu)]
-        faces += [(f, (p['name'], s)) for f, s in zip(hp.boxfaces(cs, p['uv'][0], cu[3:], 'b'), crisp.SIDES)]
+        faces += [(f, (p['name'], s)) for f, s in zip(hp.boxfaces(cs, p['uv'][0], cu[3:], 'b', p['name'].startswith('saddle')), crisp.SIDES)]
     return faces
 H90 = math.pi / 2
 def eyes(f, xs, y, c):
@@ -345,4 +345,97 @@ crisp.assemble(64, 32, beast([('head', (0, 0), (-3, -4, -6, 6, 6, 8), (0, 6, -8)
 crisp.assemble(64, 32, beast([('head', (0, 0), (-2, -6, -2, 4, 6, 3), (0, 15, -4), 0), ('beak', (14, 0), (-2, -4, -4, 4, 2, 2), (0, 15, -4), 0), ('wattle', (14, 4), (-1, -2, -3, 2, 2, 2), (0, 15, -4), 0),
     ('body', (0, 9), (-3, -4, -3, 6, 8, 6), (0, 16, 0), H90), ('leg0', (26, 0), (-1, 0, -3, 3, 5, 3), (-2, 19, 1), 0), ('leg1', (26, 0), (-1, 0, -3, 3, 5, 3), (1, 19, 1), 0),
     ('wing0', (24, 13), (0, 0, -3, 1, 4, 6), (-4, 13, 0), 0), ('wing1', (24, 13), (-1, 0, -3, 1, 4, 6), (4, 13, 0), 0)]), chicken, 'abyss_chicken', '_glow')
-print('world ok')
+
+# ---------- ещё животные: лошадь, волк, кролик, лиса ----------
+def horse(f, key):
+    part, side = key; hide, mane, leather = (86, 196, 160), (236, 255, 244), (124, 76, 46)
+    if part.startswith('saddle'):
+        f.plate(0, 0, f.w, f.h, leather, .25, .6); f.line([(0, f.h * .7), (f.w, f.h * .7)], (246, 190, 60), .3); return
+    if part in ('mane', 'tail'):
+        f.facets(mane, 1.6, .08); return
+    f.facets(hide, 3.2, .06)
+    if part == 'head' and side in ('east', 'west'): f.rect(f.w / 2 - 1, 1, 1.8, 1.6, (16, 24, 40)); f.rect(f.w / 2 - .6, 1.2, .7, .7, (255, 200, 255), True)
+    elif part == 'mouth' and side == 'north': f.rect(.6, 1, .8, 1.2, (30, 70, 70)); f.rect(2.6, 1, .8, 1.2, (30, 70, 70))
+    elif part == 'body' and f.w * f.h > 90: spots(f, (188, 244, 220), 5)
+    elif part.startswith('leg'): hoof(f, side, (40, 60, 78))
+def wolf(f, key):
+    part, side = key; fur = (222, 236, 242)
+    f.facets(fur, 2.0, .06)
+    if part == 'head' and side == 'north': eyes(f, (.6, 3.8), 1.8, (90, 240, 200))
+    elif part == 'nose' and side == 'north': f.rect(.5, 0, 2, 1.3, (28, 40, 60))
+    elif part.startswith('ear') and side == 'north': f.rect(.4, .4, f.w - .8, f.h - .4, (70, 196, 170))
+    elif part == 'mane' and side in ('up', 'east', 'west'): spots(f, (110, 214, 190), 3)
+    elif part.startswith('leg'): hoof(f, side, (92, 152, 156))
+def rabbit(f, key):
+    part, side = key; fur = (184, 238, 158)
+    f.facets(fur, 1.8, .06)
+    if part == 'head' and side == 'north': eyes(f, (0, 3.4), 1.2, (255, 140, 220))
+    elif part == 'head' and side in ('east', 'west'): f.rect(1, 1, 1.2, 1.2, (16, 24, 40))
+    elif part == 'nose': f.rect(0, 0, f.w, f.h, (232, 110, 190))
+    elif part.startswith('ear') and side == 'north': f.rect(.4, .6, 1.2, f.h - 1, (236, 140, 204))
+    elif part == 'tail': f.facets((246, 255, 240), 1.2, .05)
+def fox(f, key):
+    part, side = key; fur, white = (50, 196, 184), (238, 255, 248)
+    f.facets(fur, 2.0, .07)
+    if part == 'head' and side == 'north': f.poly([(0, f.h), (0, 3.4), (3, f.h - 1.4)], white); f.poly([(f.w, f.h), (f.w, 3.4), (f.w - 3, f.h - 1.4)], white); eyes(f, (.9, 5.5), 2.2, (255, 214, 90))
+    elif part == 'nose': f.facets(white, 1.2, .04); f.rect(f.w / 2 - .7, 0, 1.4, 1, (24, 36, 54)) if side == 'north' else None
+    elif part.startswith('ear') and side == 'north': f.rect(.4, .4, 1.2, 1.4, (24, 60, 78))
+    elif part == 'body' and side == 'north': f.rect(0, 0, f.w, f.h, white)
+    elif part == 'tail' and side in ('east', 'west', 'north', 'south'): f.rect(0, f.h - 2.5, f.w, 2.5, white)
+    elif part.startswith('leg'): hoof(f, side, (24, 60, 78))
+def P(n, uv, cu, piv, rx=0): return (n, uv, cu, piv, rx)
+crisp.assemble(64, 64, beast([
+    P('body', (0, 32), (-5, -8, -17, 10, 10, 22), (0, 11, 5)), P('neck', (0, 35), (-2.05, -6, -2, 4, 12, 7), (0, 4, -12), .52),
+    P('head', (0, 13), (-3, -11, -2, 6, 5, 7), (0, 4, -12), .52), P('mane', (56, 36), (-1, -11, 5.01, 2, 16, 2), (0, 4, -12), .52),
+    P('mouth', (0, 25), (-2, -11, -7, 4, 5, 5), (0, 4, -12), .52), P('ear0', (19, 16), (.55, -13, 4, 2, 3, 1), (0, 4, -12), .52),
+    P('ear1', (19, 16), (-2.55, -13, 4, 2, 3, 1), (0, 4, -12), .52), P('tail', (42, 36), (-1.5, 0, 0, 3, 14, 4), (0, 6, 7), .52),
+    P('saddle', (26, 0), (-5, -8, -9, 10, 9, 9), (0, 11, 5)), P('saddle_head', (1, 1), (-3, -11, -1.9, 6, 5, 6), (0, 4, -12), .52),
+    P('saddle_mouth', (19, 0), (-2, -11, -4, 4, 5, 2), (0, 4, -12), .52), P('saddle_ring', (29, 5), (2, -9, -6, 1, 2, 2), (0, 4, -12), .52)]
+    + legs4((48, 21), (-2, -1.01, -1, 4, 11, 4), [(-3, 14, 7), (3, 14, 7), (-3, 14, -10), (3, 14, -10)])), horse, 'abyss_horse', '_glow')
+crisp.assemble(64, 32, beast([P('head', (0, 0), (-2, -3, -2, 6, 6, 4), (-1, 13.5, -7)), P('ear0', (16, 14), (-2, -5, 0, 2, 2, 1), (-1, 13.5, -7)),
+    P('ear1', (16, 14), (2, -5, 0, 2, 2, 1), (-1, 13.5, -7)), P('nose', (0, 10), (-.5, -.001, -5, 3, 3, 4), (-1, 13.5, -7)),
+    P('body', (18, 14), (-3, -2, -3, 6, 9, 6), (0, 14, 2), H90), P('mane', (21, 0), (-3, -3, -3, 8, 6, 7), (-1, 14, -3), H90),
+    P('tail', (9, 18), (0, 0, -1, 2, 8, 2), (-1, 12, 8), .63)]
+    + legs4((0, 18), (0, 0, -1, 2, 8, 2), [(-2.5, 16, 7), (.5, 16, 7), (-2.5, 16, -4), (.5, 16, -4)])), wolf, 'abyss_wolf', '_glow')
+crisp.assemble(64, 32, beast([P('foot0', (26, 24), (-1, 5.5, -3.7, 2, 1, 7), (3, 17.5, 3.7)), P('foot1', (8, 24), (-1, 5.5, -3.7, 2, 1, 7), (-3, 17.5, 3.7)),
+    P('haunch0', (30, 15), (-1, 0, 0, 2, 4, 5), (3, 17.5, 3.7), -.35), P('haunch1', (16, 15), (-1, 0, 0, 2, 4, 5), (-3, 17.5, 3.7), -.35),
+    P('body', (0, 0), (-3, -2, -10, 6, 5, 10), (0, 19, 8), -.35), P('front0', (8, 15), (-1, 0, -1, 2, 7, 2), (3, 17, -1), -.17),
+    P('front1', (0, 15), (-1, 0, -1, 2, 7, 2), (-3, 17, -1), -.17), P('head', (32, 0), (-2.5, -4, -5, 5, 4, 5), (0, 16, -1)),
+    P('ear0', (52, 0), (-2.5, -9, -1, 2, 5, 1), (0, 16, -1)), P('ear1', (58, 0), (.5, -9, -1, 2, 5, 1), (0, 16, -1)),
+    P('tail', (52, 6), (-1.5, -1.5, 0, 3, 3, 2), (0, 20, 7)), P('nose', (32, 9), (-.5, -2.5, -5.5, 1, 1, 1), (0, 16, -1))]), rabbit, 'abyss_rabbit', '_glow')
+crisp.assemble(48, 32, beast([P('head', (1, 5), (-3, -2, -5, 8, 6, 6), (-1, 16.5, -3)), P('ear0', (8, 1), (-3, -4, -4, 2, 2, 1), (-1, 16.5, -3)),
+    P('ear1', (15, 1), (3, -4, -4, 2, 2, 1), (-1, 16.5, -3)), P('nose', (6, 18), (-1, 2.01, -8, 4, 2, 3), (-1, 16.5, -3)),
+    P('body', (24, 15), (-3, 3.999, -3.5, 6, 11, 6), (0, 16, -6), H90), P('tail', (30, 0), (-2, 0, -1, 4, 9, 5), (0, 17, 8), H90),
+    P('leg0', (13, 24), (2, .5, -1, 2, 6, 2), (-5, 17.5, 7)), P('leg1', (4, 24), (2, .5, -1, 2, 6, 2), (-1, 17.5, 7)),
+    P('leg2', (13, 24), (2, .5, -1, 2, 6, 2), (-5, 17.5, 0)), P('leg3', (4, 24), (2, .5, -1, 2, 6, 2), (-1, 17.5, 0))]), fox, 'abyss_fox', '_glow')
+for n, ru, en in (('abyss_horse', 'Лошадь бездны', 'Abyss Horse'), ('abyss_wolf', 'Волк бездны', 'Abyss Wolf'), ('abyss_rabbit', 'Кролик бездны', 'Abyss Rabbit'), ('abyss_fox', 'Лиса бездны', 'Abyss Fox')):
+    item(n + '_spawn_egg', {'parent': 'minecraft:item/template_spawn_egg'})
+    for i, lang in enumerate(('ru_ru', 'en_us')):
+        p = A + 'lang/%s.json' % lang; d = jl(p)
+        d['entity.eternalsnow.' + n] = (ru, en)[i]; d['item.eternalsnow.%s_spawn_egg' % n] = ('Яйцо призыва: ' + ru, en + ' Spawn Egg')[i]; w(p, d)
+mob_loot('abyss_horse', [('minecraft:leather', 0, 2, False)])
+mob_loot('abyss_rabbit', [('minecraft:rabbit', 0, 1, True), ('minecraft:rabbit_hide', 0, 1, False)])
+p = D + 'worldgen/biome/abyss.json'; b = jl(p)
+have = {s['type'] for s in b['spawners']['creature']}
+for n, wt, lo, hi in (('abyss_horse', 6, 2, 4), ('abyss_wolf', 4, 2, 3), ('abyss_rabbit', 8, 2, 3), ('abyss_fox', 5, 1, 2)):
+    if M + n not in have: b['spawners']['creature'].append({'type': M + n, 'weight': wt, 'minCount': lo, 'maxCount': hi})
+w(p, b)
+
+# ---------- босс бездны: значки, рецепт, названия ----------
+def call_icon(d):
+    d.ellipse([3, 3, 28, 28], fill=(246, 190, 60, 255), outline=(120, 76, 20, 255)); d.ellipse([7, 7, 24, 24], fill=(18, 74, 62, 255))
+    d.polygon([(16, 6), (22, 16), (16, 26), (10, 16)], fill=(48, 240, 136, 255), outline=(10, 90, 60, 255)); d.polygon([(16, 8), (16, 16), (11, 16)], fill=(210, 255, 232, 255))
+icon('abyss_call', call_icon)
+def aheart_icon(d):
+    for box_ in ([3, 6, 17, 20], [15, 6, 29, 20]): d.ellipse(box_, fill=(32, 180, 112, 255))
+    d.polygon([(3, 15), (29, 15), (16, 30)], fill=(32, 180, 112, 255)); d.polygon([(16, 9), (22, 17), (16, 26), (10, 17)], fill=(120, 255, 190, 255))
+    d.ellipse([6, 9, 11, 13], fill=(225, 255, 240, 255)); d.line([(16, 2), (16, 9)], fill=(246, 190, 60, 255), width=3)
+icon('abyss_heart', aheart_icon)
+for n in ('abyss_call', 'abyss_heart'): item(n, {'parent': 'minecraft:item/generated', 'textures': {'layer0': M + 'item/' + n}})
+shaped('abyss_call', [' C ', 'LQL', ' C '], {'C': {'item': M + 'abyss_crystal_block'}, 'L': {'item': M + 'verdant_log'}, 'Q': {'item': M + 'quantum_ingot'}}, M + 'abyss_call')
+for i, lang in enumerate(('ru_ru', 'en_us')):
+    p = A + 'lang/%s.json' % lang; d = jl(p)
+    for k, v in (('item.eternalsnow.abyss_call', ('Зов бездны', 'Abyss Call')), ('item.eternalsnow.abyss_heart', ('Сердце бездны', 'Heart of the Abyss')),
+                 ('entity.eternalsnow.emerald_lord', ('Изумрудный владыка', 'Emerald Lord'))): d[k] = v[i]
+    w(p, d)
+print('animals ok')

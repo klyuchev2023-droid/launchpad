@@ -2,7 +2,7 @@ import math, random
 from lib import *
 
 TAU=math.tau
-T={'ab':((40,26,58),10),'abd':((22,14,34),8),'abl':((92,58,140),18),
+T={'stonew':((208,220,204),12),'stoned':((132,156,140),12),'jade':((38,132,98),18),'jaded':((20,78,66),12),'ab':((40,26,58),10),'abd':((22,14,34),8),'abl':((92,58,140),18),
    'neth':((98,32,28),18),'nethd':((52,18,18),10),'bone':((222,205,166),14),'iron':((66,58,62),10),
    'shell':((140,92,160),18),'shelld':((88,50,112),14),'pale':((226,224,170),14),'eob':((36,22,52),10),
    'robe':((48,92,150),14),'robed':((30,56,104),10),'fur':((236,244,250),16),'ice':((140,200,238),18),'iced':((86,150,206),16),'silver':((176,190,208),16),
@@ -10,7 +10,7 @@ T={'ab':((40,26,58),10),'abd':((22,14,34),8),'abl':((92,58,140),18),
    'gold':((226,180,58),20),'goldd':((158,116,36),14),'lapis':((38,82,172),14),'linen':((226,214,180),12),'skin':((150,104,62),12),'sand':((216,190,128),22),'ruby':((170,40,50),14),
    'lbone':((206,208,194),16),'lboned':((140,146,136),14),'cloth':((44,62,62),14),'clothd':((26,38,42),10),
    'sh':((34,30,50),10),'shd':((14,13,24),6),'shl':((48,36,74),14),'steel':((76,66,100),18)}
-G={'mag':(255,44,190),'magl':(255,160,230),'lava':(255,132,20),'lavay':(255,214,60),'ender':(236,120,255),'enderl':(250,205,255),
+G={'emer':(48,240,136),'emerl':(196,255,220),'mag':(255,44,190),'magl':(255,160,230),'lava':(255,132,20),'lavay':(255,214,60),'ender':(236,120,255),'enderl':(250,205,255),
    'frost':(150,232,255),'frostw':(235,253,255),'amber':(255,206,60),'fire':(196,255,110),'turq':(50,236,220),'sun':(255,236,120),
    'soul':(78,255,170),'soull':(206,255,230),'vio':(176,96,255),'viol':(226,196,255)}
 def M(n):
@@ -424,4 +424,50 @@ def shadow(r):
             o.location=(math.cos(q+w)*(7+9*u),25-u*22,math.sin(q+w)*(5+7*u)); o.rotation_euler=(q,w,q); size(o,math.sin(math.pi*u))
     return anim
 
-NEW={'abyss':abyss,'hell':hell,'end_guard':end_guard,'ice_king':ice_king,'forest_keeper':forest_keeper,'desert_pharaoh':desert_pharaoh,'lich':lich,'shadow':shadow}
+# ---------------- Изумрудный владыка бездны ----------------
+def emerald(r):
+    g=E(r); torso=E(g,0,4,0)
+    B(torso,-7,-16,-4,14,8,8,'stonew'); B(torso,-4.5,-8,-3,9,7,6,'jaded'); B(torso,-5.5,-1,-3.5,11,4,7,'stonew')
+    B(torso,-6,-1.4,-4,12,1.2,8,'gold'); B(torso,-7.4,-16.6,-4.4,14.8,1.4,8.8,'gold')
+    core=C(torso,0,-12,-4.8,4,4,1.6,'emer',(0,0,.785))
+    for s in (-1,1):
+        C(torso,s*3.6,-12,-4.5,1,7,.8,'gold',(0,0,s*.5)); C(torso,s*3,-5,-3.4,1,5.5,.6,'emer',(0,0,-s*.3))
+        C(torso,s*9,-16,0,7,5,8,'stonew',(0,0,s*.3)); C(torso,s*9,-18.6,0,7.4,1.2,8.4,'gold',(0,0,s*.3))
+        C(torso,s*10,-22,0,2.6,8,2.6,'emer',(0,0,s*.45)); C(torso,s*12.4,-19.6,1.6,1.6,5,1.6,'jade',(0,0,s*.8)); C(torso,s*7.6,-21,-1.6,1.6,4.4,1.6,'emerl',(0,0,s*.15))
+    head=E(torso,0,-17,-1)
+    B(head,-3.5,-8,-3.5,7,8,7,'stonew'); B(head,-4,-9,-4,8,2,8,'gold'); B(head,-2.6,-5.6,-3.9,5.2,3.4,.6,'jaded')
+    C(head,0,-9.6,-4,2,2.6,1,'emer',(0,0,.785))
+    for s in (-1,1):
+        C(head,s*1.6,-4.2,-4.3,1.8,1,.6,'emer',(0,0,-s*.25)); C(head,s*1.6,0.6,-3.4,1.4,4,1.2,'jade',(0,0,s*.25))
+        C(head,s*4.6,-11,0,2,7,2,'gold',(0,0,s*.6)); C(head,s*8,-15.4,0,1.8,7,1.8,'gold',(0,0,s*.95)); C(head,s*11.4,-19,0,1.6,7,1.6,'stonew',(0,0,s*.35))
+        C(head,s*7.6,-19,0,1.4,7,1.4,'gold',(0,0,-s*.15)); C(head,s*13.6,-16.6,0,1.3,5.4,1.3,'stonew',(0,0,s*1.2)); C(head,s*4.6,-16.6,0,1.2,5,1.2,'gold',(0,0,-s*.35))
+        for x,y in ((12.4,-23.4),(6.8,-23.4),(16.6,-15.4),(3.6,-19.6)): C(head,s*x,y,0,1.6,3,1.6,'emer',(0,0,s*.5))
+    arms=[]
+    for s in (-1,1):
+        a=E(torso,s*9.5,-13,0); f=E(a,s*1.2,11,0); arms.append((s,a,f))
+        C(a,0,0,0,5,5,5.4,'jade'); C(a,s*.4,6,0,3,9,3,'jaded'); C(a,s*.4,5,0,3.8,1.2,3.8,'emer')
+        C(f,0,0,0,3.6,3.6,3.6,'gold'); C(f,0,6,0,4.6,9,4.6,'stonew'); C(f,0,9.4,0,5.4,1.6,5.4,'gold'); C(f,0,12.6,0,4,4,4,'jade')
+        C(f,s*3,6,0,1,12,2.4,'emer',(0,0,s*.14)); C(f,s*3.2,13.6,0,.8,4,1.6,'emerl',(0,0,s*.14))
+        for x in (-1.4,1.4): C(f,x,16,-.6,1.1,3.6,1.1,'stoned',(-.2,0,-x*.1))
+    for s in (-1,1):
+        C(g,s*3.6,11,0,4,9,4.4,'jaded',(0,0,-s*.07)); C(g,s*4,16,-.6,5,3,5,'gold'); C(g,s*4.2,20,0,4.6,7,5,'stonew'); C(g,s*4.2,19,-2.6,1.6,4,.6,'emer'); C(g,s*4.4,24.4,-1,6,2.4,7,'stoned')
+    cape=[B(torso,x,-14,4.2,3.4,h,.7,'jade' if i%2 else 'jaded',at=(x+1.7,-14,4.5)) for i,(x,h) in enumerate(((-7,27),(-3.5,31),(0,29),(3.6,25)))]
+    ring=[E(g) for i in range(10)]
+    for i,o in enumerate(ring): C(o,0,0,0,1.8,6 if i%2 else 8,1.4,'emer' if i%2 else 'jade'); C(o,0,-4.6 if i%2 else -5.6,0,1,1.8,1,'emerl')
+    leaves=[E(g) for i in range(8)]
+    for i,o in enumerate(leaves): C(o,0,0,0,2.2,.7,1.4,'leaf2' if i%2 else 'emer')
+    def anim(t):
+        w,br,up,hit,cast=phase(t)
+        torso.location.y=4+.6*br-1.5*up+2*hit; torso.rotation_euler=(-.15*up+.3*hit,0,.02*math.sin(w))
+        head.rotation_euler=(-.15*up+.2*hit,.2*math.sin(w),0); size(core,1+.12*math.sin(w*4)+.5*cast)
+        for s,a,f in arms:
+            a.rotation_euler=(-2.2*up-.8*hit+.06*br*s,0,-s*(.16+.04*br+.3*up)); f.rotation_euler=(-.25-.3*up,0,0)
+        for i,c in enumerate(cape): c.rotation_euler=(.12+.07*math.sin(w*2+i),0,0)
+        for i,o in enumerate(ring):
+            q=i*TAU/10+w/5; R=17+4*cast
+            o.location=(math.cos(q)*R,-12+math.sin(q)*R+br,8); o.rotation_euler=(0,0,q+math.pi/2)
+        for i,o in enumerate(leaves):
+            q=-w+i*TAU/8; o.location=(math.cos(q)*(15+2*(i%3)),8+math.sin(w*2+i)*6,math.sin(q)*12); o.rotation_euler=(q,w*2+i,0)
+    return anim
+
+NEW={'emerald':emerald,'abyss':abyss,'hell':hell,'end_guard':end_guard,'ice_king':ice_king,'forest_keeper':forest_keeper,'desert_pharaoh':desert_pharaoh,'lich':lich,'shadow':shadow}

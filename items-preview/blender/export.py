@@ -28,6 +28,7 @@ def colour(boss,name):
 def old_height(v):
     """высота старой модели (от макушки до ступней), в единицах модели"""
     java=open(SRC+'/main/java/com/eternalsnow/BossModels.java').read()
+    if 'private static void build_%s('%v not in java: return 46.0   # новые боссы без старой модели
     body=java.split('private static void build_%s('%v)[1].split('private static void')[0]
     num=lambda s:[float(a.strip().rstrip('f')) for a in s.split(',')]
     ys=[]
