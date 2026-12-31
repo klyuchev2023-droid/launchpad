@@ -159,13 +159,13 @@ p = D + 'worldgen/biome/abyss.json'; b = jl(p)
 f = b['features']
 f[1] = []
 if M + 'verdant_tree' not in f[9]: f[9].append(M + 'verdant_tree')
-b['effects'].update(sky_color=0x54e08c, fog_color=0xbdf5c8, water_color=0x2fd8b8, water_fog_color=0x0b4a3a, grass_color=0x63d06a, foliage_color=0x49c25a)
+b['effects'].update(sky_color=0x2a78b0, fog_color=0x8fc4d8, water_color=0x2fb8c8, water_fog_color=0x0b4a3a, grass_color=0x63d06a, foliage_color=0x49c25a)
 b['effects']['particle'] = {'options': {'type': 'minecraft:happy_villager'}, 'probability': 0.0012}
 b['creature_spawn_probability'] = 0.2
 b['spawners']['creature'] = [{'type': M + n, 'weight': wt, 'minCount': 3, 'maxCount': 4} for n, wt in (('abyss_sheep', 12), ('abyss_pig', 10), ('abyss_chicken', 10), ('abyss_cow', 8))]
 w(p, b)
 p = D + 'dimension_type/abyss.json'; o = jl(p)
-o.update(has_skylight=True, fixed_time=6000, effects='minecraft:overworld', ambient_light=0.35, bed_works=True)
+o.pop('fixed_time', None); o.update(has_skylight=True, effects='minecraft:overworld', ambient_light=0.08, bed_works=True)
 w(p, o)
 
 # ---------- названия ----------
