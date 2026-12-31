@@ -2,7 +2,7 @@ import sys, os, re, struct, math, inspect, json, random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from PIL import Image
-import newbosses as nb, models
+import newbosses as nb, models, boss_anim
 SRC=sys.argv[1]; RES=SRC+'/main/resources/assets/eternalsnow'
 REAL=nb.sm
 ENV={'sm':REAL}
@@ -59,7 +59,11 @@ def export(v):
     idle=sample(False); full=sample(True)
     ENV['sm']=lambda a,b,x:0.0; anim(0); bpy.context.view_layer.update()
     base=idle[0]
-    moving=[any(abs(S[f][i][k]-base[i][k])>1e-4 for S in (idle,full) for f in range(40) for k in range(9)) for i in range(len(order))]
+    for f in range(1): anim(0)
+    bpy.context.view_layer.update()
+    clips=boss_anim.make(v,g,r,[o for o,_ in order],idle)
+    anim(0); bpy.context.view_layer.update()
+    moving=[any(abs(S[f][i][k]-base[i][k])>1e-4 for S in clips for f in range(40) for k in range(9)) for i in range(len(order))]
     # коробки
     boxes=[[] for _ in order]; mats=[]
     for i,(o,_) in enumerate(order):
@@ -80,7 +84,8 @@ def export(v):
     # ноги: неподвижные коробки прямо под корнем
     legs=[0]*len(order)
     for i,(o,par) in enumerate(order):
-        if par==0 and not moving[i] and boxes[i] and abs(o.location.x)>2: legs[i]=1 if o.location.x<0 else 2
+        still=not any(abs(S[f][i][k]-base[i][k])>1e-4 for S in (idle,full) for f in range(40) for k in range(9))
+        if par==0 and still and boxes[i] and abs(o.location.x)>2: legs[i]=1 if o.location.x<0 else 2
     pivot={s:min(p.y for i,(o,_) in enumerate(order) if legs[i]==s for p in extent(o)) for s in (1,2) if s in legs}
     if v=='end_guard':
         for i,(o,par) in enumerate(order):
@@ -111,7 +116,7 @@ def export(v):
             assert 2*(w+d)<=CW and d+h<=CH,(v,w,h,d)
             out+=struct.pack('>6fii',x,y,z,w,h,d,(m%COLS)*CW,(m//COLS)*CH)
         if moving[i]:
-            for S in (idle,full):
+            for S in clips:
                 for f in range(40): out+=struct.pack('>9f',*S[f][i])
     open(RES+'/boss3d/%s.bin'%v,'wb').write(out)
     print(v,'nodes',len(order),'moving',sum(moving),'scale %.2f'%scale,'bottom %.1f top %.1f'%(bottom,top),'legs',sum(1 for l in legs if l),'head',sum(o.name.startswith('HEAD') for o,_ in order),'kb',len(out)//1024)

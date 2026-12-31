@@ -154,14 +154,10 @@ w(D + 'worldgen/placed_feature/verdant_tree.json', {'feature': M + 'verdant_tree
     {'type': 'minecraft:count', 'count': 3}, {'type': 'minecraft:in_square'}, {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'},
     {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:would_survive', 'state': {'Name': M + 'verdant_sapling', 'Properties': {'stage': '0'}}}},
     {'type': 'minecraft:biome'}]})
-w(D + 'worldgen/configured_feature/abyss_pond.json', {'type': 'minecraft:lake', 'config': {'fluid': prov('minecraft:water', level='0'), 'barrier': prov(M + 'abyss_stone')}})
-w(D + 'worldgen/placed_feature/abyss_pond.json', {'feature': M + 'abyss_pond', 'placement': [
-    {'type': 'minecraft:rarity_filter', 'chance': 3}, {'type': 'minecraft:in_square'}, {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'}, {'type': 'minecraft:biome'}]})
-
 # ---------- небо, свет, животные ----------
 p = D + 'worldgen/biome/abyss.json'; b = jl(p)
 f = b['features']
-f[1] = [M + 'abyss_pond']
+f[1] = []
 if M + 'verdant_tree' not in f[9]: f[9].append(M + 'verdant_tree')
 b['effects'].update(sky_color=0x54e08c, fog_color=0xbdf5c8, water_color=0x2fd8b8, water_fog_color=0x0b4a3a, grass_color=0x63d06a, foliage_color=0x49c25a)
 b['effects']['particle'] = {'options': {'type': 'minecraft:happy_villager'}, 'probability': 0.0012}
@@ -236,7 +232,26 @@ def well():
     for x, z in ((4, 4), (8, 4), (4, 8), (8, 8)): t.fill(x, y + 2, z, x, y + 3, z, M + 'verdant_log[axis=y]')
     t.fill(4, y + 4, 4, 8, y + 4, 8, M + 'verdant_planks'); t.fill(5, y + 5, 5, 7, y + 5, 7, M + 'verdant_planks'); t.set(6, y + 3, 6, M + 'abyss_lamp')
     t.save('abyss_well')
-house(); camp(); well()
+def pond(name, r, seed):
+    """Маленькое озеро: чаша с водой, дно и берег закрыты, поэтому вода не вытекает."""
+    t = T(); c = r + 2; y = 4; q = random.Random(seed)
+    k = [q.uniform(.82, 1.12) for _ in range(12)]
+    def rad(x, z): a = (math.atan2(z - c, x - c) / math.tau * 12) % 12; i = int(a); return r * (k[i] + (k[(i + 1) % 12] - k[i]) * (a - i))
+    for x in range(2 * c + 1):
+        for z in range(2 * c + 1):
+            d = math.hypot(x - c, z - c) / rad(x, z)
+            if d < .99:
+                deep = 3 if d < .45 else 2 if d < .75 else 1
+                for j in range(y - deep + 1, y + 1): t.set(x, j, z, 'water[level=0]')
+                for j in range(0, y - deep + 1): t.set(x, j, z, M + ('abyss_soil' if j == y - deep else 'abyss_stone'))
+                t.set(x, y + 1, z, 'air'); t.set(x, y + 2, z, 'air')
+                if d < .6 and q.random() < .05: t.set(x, y - deep + 1, z, 'sea_pickle[pickles=%d,waterlogged=true]' % q.randint(1, 4))
+            elif d < 1.45:
+                for j in range(0, y): t.set(x, j, z, M + ('abyss_soil' if j > y - 3 else 'abyss_stone'))
+                t.set(x, y, z, M + 'abyss_grass'); t.set(x, y + 1, z, 'air')
+    t.save(name)
+house(); camp(); well(); pond('abyss_lake', 4, 5); pond('abyss_lake_2', 6, 9)
+structure('abyss_lake', [M + 'abyss'], 3, 1, 77013, height=-5, variants=['abyss_lake', 'abyss_lake_2'])
 for name, spacing, sep, salt, lo, hi in (('abyss_house', 6, 3, 77010, 60, 100), ('abyss_camp', 7, 3, 77011, 55, 110), ('abyss_well', 9, 4, 77012, 55, 100)):
     structure(name, [M + 'abyss'], spacing, sep, salt, heightmap=None)
     p = D + 'worldgen/structure/%s.json' % name; o = jl(p)

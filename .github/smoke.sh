@@ -49,7 +49,7 @@ for n in abyss_citadel abyss_tower abyss_ruins abyss_crystal; do
 done
 sleep 10
 # новые постройки и дерево
-for n in abyss_house abyss_camp abyss_well; do
+for n in abyss_house abyss_camp abyss_well abyss_lake; do
   echo "execute in eternalsnow:abyss run place structure eternalsnow:$n 0 90 0" >&3
   sleep 4
 done
@@ -68,7 +68,8 @@ if ! timeout 150 tail --pid=$PID -f /dev/null; then
   echo "=== Сервер завис. Стек потоков ==="
   jstack $PID | grep -A40 -E '"Server thread"|"Worker-Main' | head -n 150 || true
   echo "=== Конец журнала ==="
-  grep -v '^\s*at ' log.txt | tail -n 80
+  grep -m1 -A60 -E 'Exception|ERROR' log.txt || true
+  tail -n 30 log.txt
   kill -9 $PID
   exit 1
 fi
@@ -78,7 +79,7 @@ if grep -E "Failed to load datapacks|Couldn't parse|Parsing error|Failed to pars
 fi
 grep -q 'Successfully filled' log.txt || { tail -n 80 log.txt; echo "В бездне не появились острова"; exit 1; }
 grep -E 'Placed|Failed to place|Generated structure|The nearest|Could not|Failed to|no element' log.txt || true
-[ "$(grep -c 'Generated structure' log.txt)" -ge 13 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
+[ "$(grep -c 'Generated structure' log.txt)" -ge 14 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
 [ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 13 ] || { echo "Не всё находится в мире"; exit 1; }
 [ "$(grep -c 'Summoned new' log.txt)" -ge 8 ] || { tail -n 80 log.txt; echo "Не все мобы призвались"; exit 1; }
 grep -q 'Placed "eternalsnow:verdant_tree"' log.txt || { tail -n 80 log.txt; echo "Дерево не выросло"; exit 1; }
