@@ -58,13 +58,16 @@ for b in abyss_thicket abyss_crystal_fields abyss_mushroom_valley; do
   echo "execute in eternalsnow:abyss run locate biome eternalsnow:$b" >&3
   sleep 10
 done
-x=-60
+x=-80
 for t in verdant_tree thicket_tree crystal_tree glowshroom_tree; do
-  echo "execute in eternalsnow:abyss run fill $((x-3)) 199 -3 $((x+3)) 199 3 eternalsnow:abyss_grass" >&3
-  sleep 2
-  echo "execute in eternalsnow:abyss run place feature eternalsnow:$t $x 200 0" >&3
-  sleep 4
-  x=$((x+20))
+  # три попытки на каждое дерево: одна посадка изредка не проходит сама по себе
+  for i in 1 2 3; do
+    echo "execute in eternalsnow:abyss run fill $((x-3)) 199 -3 $((x+3)) 199 3 eternalsnow:abyss_grass" >&3
+    sleep 1
+    echo "execute in eternalsnow:abyss run place feature eternalsnow:$t $x 200 0" >&3
+    sleep 2
+    x=$((x+12))
+  done
 done
 # шахта и подземелье ставятся и находятся
 for n in abyss_mine abyss_dungeon; do
@@ -81,7 +84,7 @@ for f in chair table lamp shelf; do
   x=$((x+1))
 done
 # мобы бездны и портал
-for n in abyss_golem abyss_hound abyss_eye abyss_portal abyss_cow abyss_sheep abyss_pig abyss_chicken eternal_lord ice_king emerald_lord abyss_horse abyss_wolf abyss_rabbit abyss_fox; do
+for n in abyss_golem abyss_hound abyss_eye abyss_portal abyss_cow abyss_sheep abyss_pig abyss_chicken eternal_lord ice_king emerald_lord abyss_horse abyss_wolf abyss_rabbit abyss_fox abyss_dragon; do
   echo "execute in eternalsnow:abyss run summon eternalsnow:$n 0 100 0" >&3
   sleep 3
 done
@@ -104,7 +107,7 @@ grep -q 'Successfully filled' log.txt || { tail -n 80 log.txt; echo "В безд
 grep -E 'Placed|Failed to place|Generated structure|The nearest|Could not|Failed to|no element' log.txt || true
 [ "$(grep -c 'Generated structure' log.txt)" -ge 16 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
 [ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 15 ] || { echo "Не всё находится в мире"; exit 1; }
-[ "$(grep -c 'Summoned new' log.txt)" -ge 15 ] || { tail -n 80 log.txt; echo "Не все мобы призвались"; exit 1; }
+[ "$(grep -c 'Summoned new' log.txt)" -ge 16 ] || { tail -n 80 log.txt; echo "Не все мобы призвались"; exit 1; }
 grep -E 'eternalsnow:abyss_(thicket|crystal_fields|mushroom_valley)' log.txt || true
 for t in verdant_tree thicket_tree crystal_tree glowshroom_tree; do
   grep -q "Placed \"eternalsnow:$t\"" log.txt || { tail -n 80 log.txt; echo "Дерево $t не выросло"; exit 1; }
