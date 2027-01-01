@@ -366,9 +366,73 @@ def quantum_skeleton_spawn_egg(): egg(0xc8d0d8,0x40c8e8,0x40f0ff,2)
 def quantum_creeper_spawn_egg(): egg(0x30b868,0x281848,0xd0ff90,3)
 def quantum_silverfish_spawn_egg(): egg(0x788098,0xa050e8,0xff70e0,4)
 
+# ---------- инструменты из руд бездны и рог ----------
+ABY=dict(dk=0x0b5c66,mid=0x17b8b0,lt=0x7ff5dd,hi=0xd8fff6,grip=0x3a2a1c,wrap=0x2a7c78)
+STA=dict(dk=0x6b3c10,mid=0xd8952a,lt=0xffd76a,hi=0xfff6d0,grip=0x2a1c30,wrap=0x8a58c8)
+def _stick(c,star,y0=-18,y1=10):
+    C(0,(y0+y1)/2,0,1.8,y1-y0,1.8,c['grip'])
+    for y in (y0+3,y0+5,y0+7): C(0,y,0,2.3,.8,2.3,c['wrap'],rz=.16)
+    C(0,y0,0,3,2,3,c['dk'],ry=T/8); G(0,y0-1.8,0,1.6,1.6,1.6,c['lt'],rz=T/8)
+    C(0,y1-2,0,2.8,1.4,2.8,c['mid'])
+    if star:
+        for k,y in enumerate((-6,-1,4)): G((-1)**k*1.1,y,.8,.6,.6,.6,c['hi'],rz=T/8)
+def _gem(c,y,star):
+    crystal(0,y,1.9,1.2,3.6,c['lt'],c['hi']); crystal(0,y,-1.9,1.2,3.6,c['lt'],c['hi'])
+    if star:
+        for a in (0,T/4,T/2,T*3/4): G(math.cos(a)*3.2,y+math.sin(a)*3.2,0,1,1,1,c['hi'],rz=T/8)
+def _sword(c,star):
+    hilt(c['grip'],c['wrap'],c['dk'],c['lt'],gw=11 if star else 9,y=-14)
+    for y,w in ((-3,4.4),(2,4.2),(7,4),(12,3.6),(16,2.8)):
+        C(0,y,0,w,5.2,1.2,c['mid']); G(-w/2,y,0,.7,5.2,.7,c['hi']); G(w/2,y,0,.7,5.2,.7,c['hi']); C(0,y,0,1,5.2,1.7,c['dk'])
+    C(0,19.4,0,2,2,1,c['lt']); G(0,21,0,1.3,1.3,.8,c['hi'],rz=T/8)
+    if star:
+        for s in (-1,1): C(s*3.4,-3,0,1.4,6,1,c['lt'],rz=-s*.45); G(s*5,0,0,1.2,1.2,1.2,c['hi'],rz=T/8)
+        for y in (1,7,13): G(0,y,1,1.2,1.2,.5,c['hi'],rz=T/8); G(0,y,-1,1.2,1.2,.5,c['hi'],rz=T/8)
+def _pickaxe(c,star):
+    _stick(c,star); C(0,10,0,4.2,4.4,3,c['dk']); _gem(c,10,star)
+    for s in (-1,1):
+        for x,y,a,w,h in ((4,11,-.15,4.6,3.2),(8,9.8,-.42,4.6,2.6),(11.4,7.6,-.74,4,2),(13.6,5,-1.05,3,1.2)):
+            C(s*x,y,0,w,h,1.8,c['mid'],rz=s*a); G(s*x,y+h*.45,0,w,.7,2,c['hi'],rz=s*a)
+    if star: crystal(0,15,0,1.4,4.4,c['lt'],c['hi'])
+def _axe(c,star):
+    _stick(c,star); C(0,9,0,3.6,6,2.8,c['dk']); _gem(c,9,star)
+    for x,h,col in ((3,6,c['mid']),(5.4,9,c['mid']),(7.8,12,c['mid'])): C(x,9,0,2.6,h,1.6,col)
+    G(9.6,9,0,1,13,1.2,c['hi']); G(8.4,15.6,0,2.4,1,1,c['hi'],rz=-.5); G(8.4,2.4,0,2.4,1,1,c['hi'],rz=.5)
+    C(-3.4,9,0,3,3,2.2,c['mid']); C(-5.6,9,0,1.8,1.8,1.4,c['lt'],rz=T/8)
+    if star:
+        for x,y in ((5,14.6),(5,3.4),(-7.6,9)): G(x,y,0,1.2,1.2,1.2,c['hi'],rz=T/8)
+def _shovel(c,star):
+    _stick(c,star,y1=8); C(0,8.4,0,4,2.4,2.6,c['dk']); _gem(c,8.4,False)
+    for y,w in ((11,7),(14,7.4),(16.8,6),(18.8,3.6)): C(0,y,0,w,3,1.4,c['mid'])
+    for s in (-1,1): G(s*3.8,12.6,0,.8,6.4,1,c['hi']); G(s*2.6,18,0,.8,3.4,1,c['hi'],rz=s*.75)
+    C(0,13.6,0,1.2,8,1.9,c['lt'])
+    if star: G(0,21.2,0,1.6,1.6,1.2,c['hi'],rz=T/8); G(0,14,1.2,1.8,1.8,.5,c['hi'],rz=T/8)
+def _hoe(c,star):
+    _stick(c,star); C(0,10,0,3.6,3.8,2.8,c['dk']); _gem(c,10,star)
+    C(5,11,0,7,3,1.8,c['mid']); C(10,10.4,0,4,3.4,1.8,c['mid'],rz=-.25); C(11.6,7.4,0,2.4,4,1.4,c['lt'],rz=-.2)
+    G(5,12.6,0,7,.7,2,c['hi']); G(12.4,7.2,0,.8,4.4,1.6,c['hi'],rz=-.2); C(-3,10,0,2.6,2.2,2.2,c['lt'])
+def abyssite_sword(): _sword(ABY,False)
+def abyssite_pickaxe(): _pickaxe(ABY,False)
+def abyssite_axe(): _axe(ABY,False)
+def abyssite_shovel(): _shovel(ABY,False)
+def abyssite_hoe(): _hoe(ABY,False)
+def starsteel_sword(): _sword(STA,True)
+def starsteel_pickaxe(): _pickaxe(STA,True)
+def starsteel_axe(): _axe(STA,True)
+def starsteel_shovel(): _shovel(STA,True)
+def starsteel_hoe(): _hoe(STA,True)
+def dragon_horn():
+    pts=((-8,-8,2.4),(-6,-9.4,2.8),(-3.4,-9.8,3.2),(-.6,-9.2,3.8),(2,-7.8,4.4),(4.4,-5.6,5),(6.2,-2.8,5.6),(7.4,.4,6.2),(8,3.8,6.8))
+    for i,(x,y,r) in enumerate(pts):
+        C(x,y,0,r,r,r,0xe8e0c8 if i%3 else 0x58c8c0,rz=-.5+i*.24)
+    C(-9.8,-6.6,0,2,2,2,0x8a58c8,rz=-.8); C(-10.8,-5.4,0,2.8,.9,2.8,0xffd76a,rz=-.8)
+    C(8.4,7.4,0,8,1.6,8,0xffd76a,rz=-.12); G(8.5,8.4,0,5.2,.6,5.2,0x2a1c30,rz=-.12)
+    for i in (2,5,7): x,y,r=pts[i]; G(x,y,r/2+.2,1.2,1.2,.5,0x70ffe8,rz=T/8)
+
 LIST=[('Оружие и инструменты',[('teleport_scythe','Коса телепорта'),('flight_sword','Меч полёта'),('storm_blade','Грозовой клинок'),('frost_blade','Ледяной клинок'),('shadow_dagger','Кинжал тени'),('forest_staff','Посох леса'),('quantum_pickaxe','Квантовая кирка'),('quantum_shield','Квантовый щит'),('grapple_rod','Удочка захвата'),('grapple_anchor','Гарпун-якорь'),('obsidian_stick','Обсидиановая палка'),('summon_whistle','Призывной свисток')]),
  ('Материалы и сердца',[('void_dust','Пустотная пыль'),('star_shard','Звёздный осколок'),('echo_crystal','Кристалл эха'),('stone_heart','Сердце камня'),('blizzard_heart','Сердце вьюги'),('ice_heart','Ледяное сердце'),('frost_charm','Ледяной оберег'),('ember_drop','Пламенная капля')]),
  ('Талисманы и кольца',[('void_ring','Кольцо пустоты'),('dimension_ring','Кольцо измерения'),('stone_amulet','Амулет камня'),('end_pearl','Жемчужина Края'),('forest_seed','Семя леса'),('pharaoh_scarab','Скарабей фараона'),('lich_phylactery','Филактерия лича'),('shadow_shard','Осколок тени'),('quantum_wings','Крылья ада')]),
+ ('Руды бездны',[('abyssite_sword','Абисситовый меч'),('abyssite_pickaxe','Абисситовая кирка'),('abyssite_axe','Абисситовый топор'),('abyssite_shovel','Абисситовая лопата'),('abyssite_hoe','Абисситовая мотыга'),('starsteel_sword','Звёздный меч'),('starsteel_pickaxe','Звёздная кирка'),('starsteel_axe','Звёздный топор'),('starsteel_shovel','Звёздная лопата'),('starsteel_hoe','Звёздная мотыга'),('dragon_horn','Рог дракона')]),
  ('Книги и камень',[('quantum_atlas','Квантовый атлас'),('traveler_journal','Дневник путешественника'),('teleport_scroll','Свиток телепорта'),('teleport_stone','Телепорт-камень')])]
 N=24
 if __name__=='__main__':
