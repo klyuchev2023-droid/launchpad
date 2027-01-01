@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# Запускает настоящий клиент Minecraft с модом (без монитора), заходит на локальный сервер и делает скриншоты.
+set -x
+ROOT=$PWD
+SHOTS=$ROOT/shots; mkdir -p "$SHOTS"
+JAR=$(realpath "$(ls build/libs/*.jar | grep -v -e sources -e dev | head -n 1)")
+
+mkdir -p /tmp/server/mods && cd /tmp/server
+curl -fsSL -o server.jar https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.16.5/1.0.1/server/jar
+curl -fsSL -o mods/fabric-api.jar "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.102.0%2B1.21.1/fabric-api-0.102.0%2B1.21.1.jar"
+cp "$JAR" mods/
+echo "eula=true" > eula.txt
+printf 'online-mode=false\nmax-tick-time=-1\ngamemode=creative\nspawn-protection=0\nview-distance=7\ndifficulty=easy\n' > server.properties
+mkfifo cmd
+java -Xmx3G -jar server.jar nogui < cmd > log.txt 2>&1 &
+exec 3> cmd
+for i in $(seq 1 120); do grep -q 'Done (' log.txt && break; sleep 3; done
+s() { echo "$*" >&3; sleep 1; }
+
+cd "$ROOT"
+mkdir -p run
+cat > run/options.txt <<OPT
+onboardAccessibility:false
+skipMultiplayerWarning:true
+joinedFirstServer:true
+tutorialStep:none
+pauseOnLostFocus:false
+renderDistance:7
+chatVisibility:2
+soundCategory_master:0.0
+fov:0.0
+guiScale:2
+OPT
+export DISPLAY=:99
+Xvfb :99 -screen 0 1280x720x24 &
+sleep 3
+gradle runClient --no-daemon --args="--username Tester --width 1280 --height 720 --quickPlayMultiplayer localhost:25565" > client.log 2>&1 &
+for i in $(seq 1 200); do grep -q 'Tester joined the game' /tmp/server/log.txt && break; sleep 3; done
+sleep 60
+
+shot() { sleep "${2:-6}"; import -window root "$SHOTS/$1.png"; }
+s "op Tester"
+s "gamerule sendCommandFeedback false"
+s "gamerule logAdminCommands false"
+s "gamerule announceAdvancements false"
+s "gamerule doDaylightCycle false"
+s "gamerule doMobSpawning false"
+s "time set 2000"
+shot 00_start 10
+
+A="execute in eternalsnow:abyss run"
+s "gamemode spectator Tester"
+s "$A tp Tester 0 120 0 0 20"
+shot 01_abyss 45
+
+n=2
+for b in abyss_thicket abyss_crystal_fields abyss_mushroom_valley; do
+  s "execute in eternalsnow:abyss positioned 0 80 0 run locate biome eternalsnow:$b"
+  sleep 8
+  line=$(grep "nearest eternalsnow:$b is at" /tmp/server/log.txt | tail -n 1)
+  x=$(echo "$line" | sed -E 's/.*\[(-?[0-9]+), [^,]+, (-?[0-9]+)\].*/\1/')
+  z=$(echo "$line" | sed -E 's/.*\[(-?[0-9]+), [^,]+, (-?[0-9]+)\].*/\2/')
+  s "$A tp Tester $x 140 $z"
+  sleep 20
+  s "$A spreadplayers $x $z 0 24 false Tester"
+  sleep 3
+  s "execute at Tester run tp Tester ~ ~9 ~ 30 25"
+  shot 0${n}_$b 30
+  n=$((n+1))
+done
+
+# дракон: стоит неподвижно перед камерой
+s "$A tp Tester 600 190 600 0 5"
+sleep 15
+s "$A summon eternalsnow:abyss_dragon 600 188 614 {NoAI:1b,Rotation:[140f,0f]}"
+shot 10_dragon 15
+s "$A kill @e[type=eternalsnow:abyss_dragon]"
+
+# мебель: комната на высоте
+s "$A tp Tester 300 203 296 0 20"
+sleep 15
+s "$A fill 294 199 296 306 199 308 minecraft:smooth_stone"
+s "$A fill 294 200 304 306 204 304 minecraft:white_concrete"
+x=295
+for w in oak verdant; do
+  s "$A setblock $x 200 301 eternalsnow:${w}_chair[facing=north]"
+  s "$A setblock $((x+2)) 200 302 eternalsnow:${w}_table"
+  s "$A setblock $((x+2)) 201 302 eternalsnow:${w}_lamp"
+  s "$A setblock $((x+4)) 201 303 eternalsnow:${w}_shelf[facing=north]{Items:[{Slot:0b,id:\"minecraft:diamond\",count:1},{Slot:1b,id:\"eternalsnow:starsteel_sword\",count:1},{Slot:2b,id:\"minecraft:apple\",count:1}]}"
+  x=$((x+6))
+done
+s "$A tp Tester 300 202 297 0 18"
+shot 11_furniture 10
+
+# блоки руд
+x=297
+for b in abyssite_ore starsteel_ore abyssite_block starsteel_block thicket_log crystal_leaves glowshroom_cap; do
+  s "$A setblock $x 200 300 eternalsnow:$b"; x=$((x+1))
+done
+s "$A tp Tester 300 201 297.5 0 30"
+shot 12_blocks 8
+
+# предметы в руке
+s "$A fill 294 200 296 306 204 303 minecraft:air"
+s "gamemode creative Tester"
+s "$A tp Tester 300 200 300 180 0"
+n=20
+for it in abyssite_sword abyssite_pickaxe starsteel_axe starsteel_hoe starsteel_shovel dragon_horn; do
+  s "item replace entity Tester weapon.mainhand with eternalsnow:$it"
+  shot ${n}_$it 5
+  n=$((n+1))
+done
+
+# шахта и подземелье изнутри
+s "gamemode spectator Tester"
+s "$A tp Tester 900 150 900"
+sleep 20
+s "$A place structure eternalsnow:abyss_mine 900 90 900"
+s "$A locate structure eternalsnow:abyss_mine"
+sleep 5
+s "effect give Tester minecraft:night_vision 600 0 true"
+s "$A fill 880 20 880 881 20 881 minecraft:stone"
+s "$A tp Tester 900 150 900 0 60"
+shot 30_mine_top 15
+s "$A place structure eternalsnow:abyss_dungeon 1100 90 1100"
+s "$A tp Tester 1100 150 1100 0 60"
+shot 31_dungeon_top 15
+
+cp client.log /tmp/server/log.txt "$SHOTS/" 2>/dev/null
+cp /tmp/server/log.txt "$SHOTS/server.log"
+ls -la "$SHOTS"
+grep -nE "ERROR|Exception|Missing textur|Unable to load|Failed to load|Using missing|crash" "$SHOTS/client.log" | head -n 80
+echo stop >&3
+sleep 10
+true
