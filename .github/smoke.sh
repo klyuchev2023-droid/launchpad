@@ -57,6 +57,19 @@ echo "execute in eternalsnow:abyss run fill -2 199 -2 2 199 2 eternalsnow:abyss_
 sleep 2
 echo "execute in eternalsnow:abyss run place feature eternalsnow:verdant_tree 0 200 0" >&3
 sleep 4
+# новые места бездны и их деревья
+for b in abyss_thicket abyss_crystal_fields abyss_mushroom_valley; do
+  echo "execute in eternalsnow:abyss run locate biome eternalsnow:$b" >&3
+  sleep 10
+done
+x=20
+for t in thicket_tree crystal_tree glowshroom_tree; do
+  echo "execute in eternalsnow:abyss run fill $((x-3)) 199 -3 $((x+3)) 199 3 eternalsnow:abyss_grass" >&3
+  sleep 2
+  echo "execute in eternalsnow:abyss run place feature eternalsnow:$t $x 200 0" >&3
+  sleep 4
+  x=$((x+20))
+done
 # мобы бездны и портал
 for n in abyss_golem abyss_hound abyss_eye abyss_portal abyss_cow abyss_sheep abyss_pig abyss_chicken eternal_lord ice_king emerald_lord abyss_horse abyss_wolf abyss_rabbit abyss_fox; do
   echo "execute in eternalsnow:abyss run summon eternalsnow:$n 0 100 0" >&3
@@ -83,4 +96,9 @@ grep -E 'Placed|Failed to place|Generated structure|The nearest|Could not|Failed
 [ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 13 ] || { echo "Не всё находится в мире"; exit 1; }
 [ "$(grep -c 'Summoned new' log.txt)" -ge 15 ] || { tail -n 80 log.txt; echo "Не все мобы призвались"; exit 1; }
 grep -q 'Placed "eternalsnow:verdant_tree"' log.txt || { tail -n 80 log.txt; echo "Дерево не выросло"; exit 1; }
+grep -E 'eternalsnow:abyss_(thicket|crystal_fields|mushroom_valley)' log.txt || true
+for t in thicket_tree crystal_tree glowshroom_tree; do
+  grep -q "Placed \"eternalsnow:$t\"" log.txt || { tail -n 80 log.txt; echo "Дерево $t не выросло"; exit 1; }
+done
+[ "$(grep -cE 'The nearest eternalsnow:abyss_(thicket|crystal_fields|mushroom_valley)' log.txt)" -ge 3 ] || { echo "Не все новые места есть в мире"; exit 1; }
 echo "Проверка сервера пройдена"
