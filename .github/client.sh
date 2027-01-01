@@ -49,6 +49,24 @@ s "gamerule doMobSpawning false"
 s "time set 2000"
 shot 00_start 10
 
+# быстрый режим: только проверка стула
+if [ -f "$ROOT/.github/client-quick" ]; then
+  A="execute in eternalsnow:abyss run"
+  s "$A tp Tester 300 203 296 0 20"
+  sleep 30
+  s "$A fill 294 199 296 306 199 308 minecraft:smooth_stone"
+  s "$A setblock 295 200 301 eternalsnow:oak_chair[facing=north]"
+  s "$A tp Tester 295.5 200 299.6 0 29"
+  shot 21a_before 8
+  xdotool mousemove 640 360 sleep 0.5 mousedown 3 sleep 0.3 mouseup 3
+  sleep 3
+  xdotool key F5; shot 21b_sitting_back 4
+  xdotool key F5; shot 21c_sitting_front 4
+  cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
+  echo stop >&3; sleep 10
+  exit 0
+fi
+
 A="execute in eternalsnow:abyss run"
 T="$A place template eternalsnow"
 view() { s "execute in eternalsnow:abyss positioned $1 0 $2 positioned over world_surface run tp Tester ~ ~${3:-14} ~ ${4:-35} ${5:-30}"; }
@@ -109,9 +127,9 @@ shot 20_furniture 10
 
 # сесть на стул правым кликом и посмотреть со стороны
 s "gamemode creative Tester"
-s "$A tp Tester 295.5 200 299.6 0 50"
+s "$A tp Tester 295.5 200 299.6 0 29"
 sleep 3
-xdotool mousemove 640 360 click 3
+xdotool mousemove 640 360 sleep 0.5 mousedown 3 sleep 0.3 mouseup 3
 sleep 2
 xdotool key F5; sleep 0.5; xdotool key F5
 shot 21_sitting 4

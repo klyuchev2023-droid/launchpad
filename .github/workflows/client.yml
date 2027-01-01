@@ -3,7 +3,7 @@ name: Client check
 on:
   push:
     branches: [main]
-    paths: ['.github/client.sh', '.github/workflows/client.yml']
+    paths: ['.github/client.sh', '.github/client-quick', '.github/workflows/client.yml']
   workflow_dispatch:
 
 permissions:
