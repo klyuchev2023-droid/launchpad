@@ -32,6 +32,25 @@ fov:0.0
 lang:ru_ru
 guiScale:2
 OPT
+# тени: ставим Iris и Sodium и включаем наш пак
+if [ -f "$ROOT/.github/client-quick" ]; then
+  ver() { curl -fsS -A eternalsnow-ci "https://api.modrinth.com/v2/project/$1/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%221.21.1%22%5D" | python3 -c 'import json,sys;v=[x for x in json.load(sys.stdin) if x["version_type"]=="release"];print(v[0]["version_number"])'; }
+  I=$(ver iris); S=$(ver sodium)
+  cat >> build.gradle <<GR
+
+repositories { maven { url = "https://api.modrinth.com/maven" } }
+dependencies {
+    modLocalRuntime "maven.modrinth:iris:$I"
+    modLocalRuntime "maven.modrinth:sodium:$S"
+    runtimeOnly "org.antlr:antlr4-runtime:4.13.1"
+    runtimeOnly "io.github.douira:glsl-transformer:2.0.1"
+    runtimeOnly "org.anarres:jcpp:1.4.14"
+}
+GR
+  mkdir -p run/shaderpacks run/config
+  cp eternalsnow-shadows.zip run/shaderpacks/
+  printf 'shaderPack=eternalsnow-shadows.zip\nenableShaders=true\n' > run/config/iris.properties
+fi
 export DISPLAY=:99
 Xvfb :99 -screen 0 1280x720x24 &
 sleep 3
@@ -52,19 +71,10 @@ shot 00_start 10
 # быстрый режим: Край сияния и мечи
 if [ -f "$ROOT/.github/client-quick" ]; then
   U="execute in eternalsnow:aurora run"
-  # мечи в руке
   s "fill -4 150 -4 4 150 4 minecraft:smooth_stone"
   s "gamemode creative Tester"
   s "tp Tester 0.5 151 0.5 0 0"
   sleep 15
-  for it in creator_sword eternity_blade; do
-    s "item replace entity Tester weapon.mainhand with eternalsnow:$it"
-    shot 00_${it}_first 4
-    xdotool key F5; xdotool key F5
-    shot 00_${it}_third 3
-    xdotool key F5
-  done
-  s "item replace entity Tester weapon.mainhand with minecraft:air"
   # вход через колодец
   s "fill -2 150 7 2 150 11 minecraft:stone"
   s "fill -1 151 8 1 151 10 minecraft:glowstone"
@@ -114,6 +124,22 @@ if [ -f "$ROOT/.github/client-quick" ]; then
     shot 40_armor_$k 6
     xdotool key F5
   done
+  for k in rose azure ash moss lunar coral night amber; do s "item replace entity Tester armor.head with minecraft:air"; break; done
+  for slot in head chest legs feet; do s "item replace entity Tester armor.$slot with minecraft:air"; done
+  for it in creator_sword eternity_blade; do
+    s "item replace entity Tester weapon.mainhand with eternalsnow:$it"
+    shot 50_${it}_first 5
+    xdotool key F5; xdotool key F5
+    shot 50_${it}_front 4
+    xdotool key F5
+  done
+  # тени: столбы и крыша, утреннее солнце
+  s "$U fill 2000 180 1996 2000 185 1996 eternalsnow:amber_log"
+  s "$U fill 2006 180 1996 2006 184 1996 eternalsnow:amber_log"
+  s "$U fill 1999 185 1995 2007 185 1997 eternalsnow:rose_planks"
+  s "time set 3000"
+  s "$U tp Tester 2004 186 2010 180 30"
+  shot 60_shadows 12
   cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
   echo stop >&3; sleep 10
   exit 0

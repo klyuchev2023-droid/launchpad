@@ -299,7 +299,7 @@ def world(i, k, st, soilc, grassc, gemc, leaf):
         'features': [[], [], [], [], [], [], [M + k + '_ore'], [], [], [M + k + '_' + s for s in ('tree', 'flower', 'tuft', 'shard')], []],
         'spawners': sp, 'spawn_costs': {}, 'creature_spawn_probability': 0.15,
         # маленькие числа в sky_color и fog_color — метка: клиент подставляет переливающийся цвет
-        'effects': {'sky_color': 1 + i, 'fog_color': 17 + i, 'water_color': int(gemc[1:], 16), 'water_fog_color': 0x101830,
+        'effects': {'sky_color': 1 + i, 'fog_color': 17 + i, 'water_color': [0x5a9ee0, 0x4fa8b0, 0x3f86e8, 0x556078, 0x3f9a8a, 0x8a90e0, 0x30b8c0, 0x3a4aa8][i], 'water_fog_color': 0x101830,
                     'grass_color': int(grassc[1:], 16), 'foliage_color': int(leaf[1:], 16),
                     'particle': {'options': {'type': ['minecraft:cherry_leaves', 'minecraft:wax_on', 'minecraft:snowflake', 'minecraft:white_ash', 'minecraft:happy_villager', 'minecraft:end_rod', 'minecraft:glow', 'minecraft:end_rod'][i]}, 'probability': 0.002 if i not in (5, 7) else 0.0006}}})
 
