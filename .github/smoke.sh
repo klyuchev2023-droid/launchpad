@@ -66,6 +66,13 @@ for t in verdant_tree thicket_tree crystal_tree glowshroom_tree; do
   sleep 4
   x=$((x+20))
 done
+# шахта и подземелье ставятся и находятся
+for n in abyss_mine abyss_dungeon; do
+  echo "execute in eternalsnow:abyss run place structure eternalsnow:$n 40 90 40" >&3
+  sleep 4
+  echo "execute in eternalsnow:abyss run locate structure eternalsnow:$n" >&3
+  sleep 8
+done
 # мебель: блоки ставятся и сервер не падает
 x=0
 for f in chair table lamp shelf; do
@@ -95,8 +102,8 @@ if grep -E "Failed to load datapacks|Couldn't parse|Parsing error|Failed to pars
 fi
 grep -q 'Successfully filled' log.txt || { tail -n 80 log.txt; echo "В бездне не появились острова"; exit 1; }
 grep -E 'Placed|Failed to place|Generated structure|The nearest|Could not|Failed to|no element' log.txt || true
-[ "$(grep -c 'Generated structure' log.txt)" -ge 14 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
-[ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 13 ] || { echo "Не всё находится в мире"; exit 1; }
+[ "$(grep -c 'Generated structure' log.txt)" -ge 16 ] || { tail -n 120 log.txt; echo "Не все постройки поставились"; exit 1; }
+[ "$(grep -c 'The nearest eternalsnow:' log.txt)" -ge 15 ] || { echo "Не всё находится в мире"; exit 1; }
 [ "$(grep -c 'Summoned new' log.txt)" -ge 15 ] || { tail -n 80 log.txt; echo "Не все мобы призвались"; exit 1; }
 grep -E 'eternalsnow:abyss_(thicket|crystal_fields|mushroom_valley)' log.txt || true
 for t in verdant_tree thicket_tree crystal_tree glowshroom_tree; do
