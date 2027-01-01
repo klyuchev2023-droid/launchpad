@@ -290,7 +290,7 @@ TUFT = """................
 ....11111111....""".split()
 def flower(head, green):
     h, g = ramp(head, 1.3), ramp(green)
-    im = paint(FLOWER, [g[1], g[2], None, None, None])
+    im = paint(FLOWER, [g[1], g[2], (0,0,0,0), (0,0,0,0), (0,0,0,0)])
     for y, r in enumerate(FLOWER):
         for x, ch in enumerate(r):
             if ch in '234': P(im, x, y, h[{'2': 1, '3': 3, '4': 4}[ch]] if ch != '2' else h[2])
