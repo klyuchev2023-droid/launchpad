@@ -29,6 +29,7 @@ renderDistance:7
 chatVisibility:2
 soundCategory_master:0.0
 fov:0.0
+lang:ru_ru
 guiScale:2
 OPT
 export DISPLAY=:99
@@ -49,9 +50,14 @@ s "time set 2000"
 shot 00_start 10
 
 A="execute in eternalsnow:abyss run"
+T="$A place template eternalsnow"
+view() { s "execute in eternalsnow:abyss positioned $1 0 $2 positioned over world_surface run tp Tester ~ ~${3:-14} ~ ${4:-35} ${5:-30}"; }
 s "gamemode spectator Tester"
-s "$A tp Tester 0 120 0 0 20"
-shot 01_abyss 45
+s "effect give Tester minecraft:night_vision infinite 0 true"
+s "$A tp Tester 0 200 0 0 30"
+sleep 45
+view 0 0
+shot 01_abyss 30
 
 n=2
 for b in abyss_thicket abyss_crystal_fields abyss_mushroom_valley; do
@@ -60,23 +66,32 @@ for b in abyss_thicket abyss_crystal_fields abyss_mushroom_valley; do
   line=$(grep "nearest eternalsnow:$b is at" /tmp/server/log.txt | tail -n 1)
   x=$(echo "$line" | sed -E 's/.*\[(-?[0-9]+), [^,]+, (-?[0-9]+)\].*/\1/')
   z=$(echo "$line" | sed -E 's/.*\[(-?[0-9]+), [^,]+, (-?[0-9]+)\].*/\2/')
-  s "$A tp Tester $x 140 $z"
-  sleep 20
-  s "$A spreadplayers $x $z 0 24 false Tester"
-  sleep 3
-  s "execute at Tester run tp Tester ~ ~9 ~ 30 25"
-  shot 0${n}_$b 30
+  s "$A tp Tester $x 200 $z"
+  sleep 25
+  view $x $z 8 35 25
+  shot 0${n}_$b 20
   n=$((n+1))
 done
 
-# дракон: стоит неподвижно перед камерой
-s "$A tp Tester 600 190 600 0 5"
+# дракон: неподвижный крупным планом, потом живой бой
+s "$A tp Tester 600 228 600 0 8"
 sleep 15
-s "$A summon eternalsnow:abyss_dragon 600 188 614 {NoAI:1b,Rotation:[140f,0f]}"
-shot 10_dragon 15
+s "$A summon eternalsnow:abyss_dragon 600 226 612 {NoAI:1b,Rotation:[150f,0f]}"
+shot 10_dragon 12
 s "$A kill @e[type=eternalsnow:abyss_dragon]"
+s "$A fill 590 219 590 610 219 610 minecraft:glass"
+s "gamemode creative Tester"
+s "$A tp Tester 600 220 600 0 -15"
+s "$A summon eternalsnow:abyss_dragon 600 232 616"
+for i in 1 2 3 4 5 6; do
+  s "execute in eternalsnow:abyss as Tester at Tester run tp Tester ~ ~ ~ facing entity @e[type=eternalsnow:abyss_dragon,limit=1]"
+  shot 1${i}_fight 4
+done
+s "$A kill @e[type=eternalsnow:abyss_dragon]"
+sleep 4
 
 # мебель: комната на высоте
+s "gamemode spectator Tester"
 s "$A tp Tester 300 203 296 0 20"
 sleep 15
 s "$A fill 294 199 296 306 199 308 minecraft:smooth_stone"
@@ -90,41 +105,52 @@ for w in oak verdant; do
   x=$((x+6))
 done
 s "$A tp Tester 300 202 297 0 18"
-shot 11_furniture 10
+shot 20_furniture 10
 
-# блоки руд
-x=297
-for b in abyssite_ore starsteel_ore abyssite_block starsteel_block thicket_log crystal_leaves glowshroom_cap; do
-  s "$A setblock $x 200 300 eternalsnow:$b"; x=$((x+1))
-done
-s "$A tp Tester 300 201 297.5 0 30"
-shot 12_blocks 8
-
-# предметы в руке
-s "$A fill 294 200 296 306 204 303 minecraft:air"
+# сесть на стул правым кликом и посмотреть со стороны
 s "gamemode creative Tester"
+s "$A tp Tester 295.5 200 299.6 0 50"
+sleep 3
+xdotool mousemove 640 360 click 3
+sleep 2
+xdotool key F5; sleep 0.5; xdotool key F5
+shot 21_sitting 4
+xdotool key F5
+s "ride Tester dismount"
+
+# предметы в руке, от первого и от третьего лица
+s "$A fill 294 200 296 306 204 303 minecraft:air"
 s "$A tp Tester 300 200 300 180 0"
-n=20
+n=30
 for it in abyssite_sword abyssite_pickaxe starsteel_axe starsteel_hoe starsteel_shovel dragon_horn; do
   s "item replace entity Tester weapon.mainhand with eternalsnow:$it"
-  shot ${n}_$it 5
+  shot ${n}_$it 4
+  xdotool key F5; xdotool key F5
+  shot ${n}_${it}_side 3
+  xdotool key F5
   n=$((n+1))
 done
 
-# шахта и подземелье изнутри
+# шахта и подземелье изнутри: шаблоны ставятся без поворота в известном месте
 s "gamemode spectator Tester"
-s "$A tp Tester 900 150 900"
+s "$A tp Tester 914 130 890"
 sleep 20
-s "$A place structure eternalsnow:abyss_mine 900 90 900"
-s "$A locate structure eternalsnow:abyss_mine"
-sleep 5
-s "effect give Tester minecraft:night_vision 600 0 true"
-s "$A fill 880 20 880 881 20 881 minecraft:stone"
-s "$A tp Tester 900 150 900 0 60"
-shot 30_mine_top 15
-s "$A place structure eternalsnow:abyss_dungeon 1100 90 1100"
-s "$A tp Tester 1100 150 1100 0 60"
-shot 31_dungeon_top 15
+s "$T:abyss_mine 900 100 900"
+s "$A tp Tester 902 126 898 -40 25"
+shot 40_mine_house 12
+s "$A tp Tester 914.5 101 905 0 5"
+shot 41_mine_tunnel 8
+s "$A tp Tester 1107 130 1160"
+sleep 20
+s "$T:abyss_dungeon 1100 100 1100"
+s "$A tp Tester 1107.5 122 1152 180 20"
+shot 42_dungeon_top 12
+s "$A tp Tester 1107.5 102 1135 180 10"
+shot 43_dungeon_traps 8
+s "$A tp Tester 1107.5 103 1124 180 5"
+shot 44_dungeon_hall 8
+s "$A tp Tester 1107.5 103 1108.5 180 12"
+shot 45_dungeon_treasure 8
 
 cp client.log /tmp/server/log.txt "$SHOTS/" 2>/dev/null
 cp /tmp/server/log.txt "$SHOTS/server.log"
