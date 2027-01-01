@@ -90,3 +90,10 @@ def render(r, t, scale, S=640):
 out = Image.new('RGB', (1300, 640), (40, 30, 70))
 out.paste(render(GUI, (-2.2, -2.2, 0), .62), (0, 0)); out.paste(render([8, 35, 0], (0, -1.5, 0), .4), (660, 0))
 out.save('/tmp/claude-0/show/Меч творца.png')
+
+# обычный размер в руке
+for _k, _v in model['display'].items():
+    if _k.startswith('thirdperson'): _v['scale'] = [0.42] * 3; _v['translation'] = [0, 3.5, 0.5]
+    if _k.startswith('firstperson'): _v['scale'] = [0.36] * 3; _v['translation'] = [1.13, 2.4, 1.13]
+    if _k == 'ground': _v['scale'] = [0.28] * 3
+json.dump(model, open(A + 'models/item/creator_sword.json', 'w'))

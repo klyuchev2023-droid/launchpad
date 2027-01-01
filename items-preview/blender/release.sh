@@ -10,7 +10,6 @@ rm -f eternalsnow-updated-new.zip
 git rm -q eternalsnow-updated-v*.zip; mv eternalsnow-updated-new.zip eternalsnow-updated-v$1.zip
 git add -A; git commit -qm "v$1: $3
 
-Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01ES62LM5sdfpN17J7vTQgCR"
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>"
 git push -q; sleep 15
 gh api "repos/klyuchev2023-droid/launchpad/actions/workflows/build.yml/runs?per_page=1" --jq '.workflow_runs[0]|"\(.id) \(.run_number)"'
