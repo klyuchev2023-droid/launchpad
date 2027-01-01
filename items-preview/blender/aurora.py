@@ -392,8 +392,8 @@ nm('itemGroup.eternalsnow.aurora', 'Край сияния', 'Aurora Land')
 for lang, j in (('ru_ru', 0), ('en_us', 1)):
     p = A + 'lang/%s.json' % lang; d = json.load(open(p)); d.update({kk: v[j] for kk, v in names.items()}); w(p, d)
 for (ns, kind, name), v in tags.items():
-    p = R + 'data/%s/tags/%s/%s.json' % (ns, kind, name)
+    p = R + '/data/%s/tags/%s/%s.json' % (ns, kind, name)
     old = json.load(open(p))['values'] if os.path.exists(p) else []
     w(p, {'replace': False, 'values': old + [x for x in dict.fromkeys(v) if x not in old]})
-open(R + 'aurora_blocks.txt', 'w').write('\n'.join(blocks) + '\n')
+open(R + '/aurora_blocks.txt', 'w').write('\n'.join(blocks) + '\n')
 print('blocks', len(blocks), 'keys', len(names))
