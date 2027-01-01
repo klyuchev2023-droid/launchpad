@@ -49,19 +49,71 @@ s "gamerule doMobSpawning false"
 s "time set 2000"
 shot 00_start 10
 
-# быстрый режим: только проверка стула
+# быстрый режим: Край сияния и мечи
 if [ -f "$ROOT/.github/client-quick" ]; then
-  A="execute in eternalsnow:abyss run"
-  s "$A tp Tester 300 203 296 0 20"
-  sleep 30
-  s "$A fill 294 199 296 306 199 308 minecraft:smooth_stone"
-  s "$A setblock 295 200 301 eternalsnow:oak_chair[facing=north]"
-  s "$A tp Tester 295.5 200 299.6 0 29"
-  shot 21a_before 8
-  xdotool mousemove 640 360 sleep 0.5 mousedown 3 sleep 0.3 mouseup 3
-  sleep 3
-  xdotool key F5; shot 21b_sitting_back 4
-  xdotool key F5; shot 21c_sitting_front 4
+  U="execute in eternalsnow:aurora run"
+  # мечи в руке
+  s "fill -4 150 -4 4 150 4 minecraft:smooth_stone"
+  s "gamemode creative Tester"
+  s "tp Tester 0.5 151 0.5 0 0"
+  sleep 15
+  for it in creator_sword eternity_blade; do
+    s "item replace entity Tester weapon.mainhand with eternalsnow:$it"
+    shot 00_${it}_first 4
+    xdotool key F5; xdotool key F5
+    shot 00_${it}_third 3
+    xdotool key F5
+  done
+  s "item replace entity Tester weapon.mainhand with minecraft:air"
+  # вход через колодец
+  s "fill -2 150 7 2 150 11 minecraft:stone"
+  s "fill -1 151 8 1 151 10 minecraft:glowstone"
+  s "setblock 0 151 9 minecraft:water"
+  s "tp Tester 0.5 151 6.0 0 35"
+  shot 01_well 8
+  s "tp Tester 0.5 151.2 9.5 0 20"
+  shot 02_arrived 45
+  s "gamemode spectator Tester"
+  s "effect give Tester minecraft:night_vision infinite 0 true"
+  n=10
+  for b in rose amber azure ash moss lunar coral night; do
+    s "execute in eternalsnow:aurora positioned 0 80 0 run locate biome eternalsnow:aurora_$b"
+    sleep 10
+    line=$(grep "nearest eternalsnow:aurora_$b is at" /tmp/server/log.txt | tail -n 1)
+    x=$(echo "$line" | sed -E 's/.*\[(-?[0-9]+), [^,]+, (-?[0-9]+)\].*/\1/')
+    z=$(echo "$line" | sed -E 's/.*\[(-?[0-9]+), [^,]+, (-?[0-9]+)\].*/\2/')
+    [ -z "$line" ] && continue
+    s "$U tp Tester $x 160 $z"
+    sleep 20
+    s "execute in eternalsnow:aurora positioned $x 0 $z positioned over motion_blocking run tp Tester ~ ~12 ~ 35 22"
+    shot ${n}_$b 15
+    n=$((n+1))
+  done
+  # постройки
+  s "$U tp Tester 2000 190 2000"
+  sleep 20
+  s "$U fill 1985 149 1985 2045 149 2030 minecraft:smooth_stone"
+  x=1990
+  for p in ruins tower house shrine; do
+    s "$U place template eternalsnow:aurora_rose_$p $x 149 2000"
+    x=$((x+14))
+  done
+  s "$U tp Tester 2016 166 1972 0 25"
+  shot 30_structures 20
+  # броня
+  s "gamemode creative Tester"
+  s "$U fill 2000 179 2000 2008 179 2008 minecraft:smooth_stone"
+  s "$U tp Tester 2004 180 2004 180 5"
+  for k in rose azure; do
+    i=0
+    for slot in head:helmet chest:chestplate legs:leggings feet:boots; do
+      s "item replace entity Tester armor.${slot%:*} with eternalsnow:${k}_${slot#*:}"
+    done
+    s "item replace entity Tester weapon.mainhand with eternalsnow:${k}_sword"
+    xdotool key F5; xdotool key F5
+    shot 40_armor_$k 6
+    xdotool key F5
+  done
   cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
   echo stop >&3; sleep 10
   exit 0
