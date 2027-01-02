@@ -34,8 +34,7 @@ guiScale:2
 OPT
 # тени: ставим Iris и Sodium и включаем наш пак
 if [ -f "$ROOT/.github/client-quick" ]; then
-  ver() { curl -fsS -A eternalsnow-ci "https://api.modrinth.com/v2/project/$1/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%221.21.1%22%5D" | python3 -c 'import json,sys;v=[x for x in json.load(sys.stdin) if x["version_type"]=="release"];print(v[0]["version_number"])'; }
-  I=$(ver iris); S=$(ver sodium)
+  I="1.8.1+1.21.1-fabric"; S="mc1.21.1-0.6.0-fabric"
   cat >> build.gradle <<GR
 
 repositories { maven { url = "https://api.modrinth.com/maven" } }
