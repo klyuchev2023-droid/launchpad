@@ -70,6 +70,24 @@ shot 00_start 10
 
 # быстрый режим: Край сияния и мечи
 if [ -f "$ROOT/.github/client-quick" ]; then
+  # только тени: столбы и крыша стоят на большой площадке
+  s "gamemode spectator Tester"
+  s "execute in eternalsnow:aurora run tp Tester 3000 200 3000"
+  sleep 30
+  U="execute in eternalsnow:aurora run"
+  s "$U fill 2980 179 2980 3020 179 3020 minecraft:smooth_stone"
+  for x in 2992 3000 3008; do s "$U fill $x 180 3000 $x 185 3000 eternalsnow:amber_log"; done
+  s "$U fill 2998 186 2997 3004 186 3003 eternalsnow:rose_planks"
+  s "$U tp Tester 3000 192 3018 180 32"
+  s "time set 2500"
+  shot 60_no_shadows 20
+  xdotool key k
+  shot 61_shadows 40
+  s "time set 9500"
+  shot 62_shadows_evening 20
+  cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
+  echo stop >&3; sleep 10
+  exit 0
   U="execute in eternalsnow:aurora run"
   s "fill -4 150 -4 4 150 4 minecraft:smooth_stone"
   s "gamemode creative Tester"
