@@ -92,41 +92,32 @@ if [ -f "$ROOT/.github/client-quick" ]; then
   sleep 6
   hand minecraft:air
   aim
-  shot 12_baby 3
+  side() { s "data merge entity @e[type=eternalsnow:star_dragon,limit=1] {NoAI:1b,Rotation:[0f,0f]}"; s "execute at @e[type=eternalsnow:star_dragon,limit=1] run tp Tester ~$1 ~$2 ~ facing ~ ~$3 ~"; shot $4 3; s "data merge entity @e[type=eternalsnow:star_dragon,limit=1] {NoAI:0b}"; s "execute at @e[type=eternalsnow:star_dragon,limit=1] run tp Tester ~ ~ ~-2.5"; sleep 2; }
+  side 2 0 0.2 12_baby
   hand minecraft:cooked_beef
   for i in 1 2 3 4; do aim; click; done
   aim
   shot 13_half 2
   for i in 1 2 3 4 5; do aim; click; done
-  sleep 3; aim
-  shot 14_adult 2
+  sleep 3
+  side 8 1 1.5 14_adult
   hand minecraft:saddle
   aim; click
-  sleep 1; aim
-  shot 15_saddled 2
+  sleep 1
+  side 8 1 1.5 15_saddled
   hand minecraft:air
   aim; click
   sleep 2
   xdotool key F5
-  s "execute as Tester at @s run tp @s ~ ~ ~"
   shot 16_riding 4
-  xdotool mousemove_relative --sync 0 -120
-  xdotool keydown w; shot 17_flying 4; shot 18_flying 2; xdotool keyup w
+  xdotool mousemove_relative --sync 0 -140
+  xdotool keydown w; shot 17_flying 2; shot 18_flying 2; xdotool keyup w
+  s "data get entity @e[type=eternalsnow:star_dragon,limit=1] Pos"
+  shot 19_hover 3
   s "data get entity Tester Pos"
   xdotool keydown shift; sleep 1; xdotool keyup shift
   xdotool key F5; xdotool key F5
   sleep 5
-  # крюк на 55 блоков
-  s "$U kill @e[type=eternalsnow:star_dragon]"
-  s "$U fill 3998 180 4055 4002 190 4055 minecraft:gold_block"
-  s "$U tp Tester 4000.5 180 4000.5 0 -5"
-  sleep 3
-  hand eternalsnow:grapple_rod
-  shot 20_hook_before 2
-  click
-  sleep 5
-  s "data get entity Tester Pos"
-  shot 21_hook_after 1
   cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
   echo stop >&3; sleep 10
   exit 0
