@@ -74,51 +74,29 @@ if [ -f "$ROOT/.github/client-quick" ]; then
   click() { xdotool mousemove 640 360 mousedown 3 sleep 0.15 mouseup 3; sleep 1; }
   hand() { s "item replace entity Tester weapon.mainhand with $1"; sleep 1; }
   aim() { s "execute as Tester at @s anchored eyes facing entity @e[type=eternalsnow:star_dragon,limit=1] feet run tp @s ~ ~ ~ facing entity @e[type=eternalsnow:star_dragon,limit=1] eyes"; sleep 1; }
-  s "gamemode creative Tester"
+  s "gamemode survival Tester"
+  s "effect give Tester minecraft:resistance infinite 4 true"
   s "$U tp Tester 4000 200 4000"
   sleep 30
-  s "$U fill 3970 179 3970 4030 179 4030 minecraft:smooth_stone"
-  s "$U setblock 4000 179 4002 minecraft:magma_block"
-  s "$U setblock 4000 180 4002 eternalsnow:star_dragon_egg"
-  s "$U tp Tester 4000.5 180 4000.2 0 35"
+  s "$U fill 3970 179 3970 4030 179 4070 minecraft:smooth_stone"
+  s "$U fill 3996 215 4020 4004 216 4022 minecraft:gold_block"
+  s "$U tp Tester 4000.5 180 4000.5 0 -58"
   s "time set 6000"
-  sleep 10
-  hand eternalsnow:star_dragon_egg
-  shot 10_egg 5
-  hand minecraft:blaze_powder
-  click; click
-  shot 11_egg_cracks 2
-  click
-  sleep 6
-  hand minecraft:air
-  aim
-  side() { s "data merge entity @e[type=eternalsnow:star_dragon,limit=1] {NoAI:1b,Rotation:[0f,0f]}"; s "execute at @e[type=eternalsnow:star_dragon,limit=1] run tp Tester ~$1 ~$2 ~ facing ~ ~$3 ~"; shot $4 3; s "data merge entity @e[type=eternalsnow:star_dragon,limit=1] {NoAI:0b}"; s "execute at @e[type=eternalsnow:star_dragon,limit=1] run tp Tester ~ ~ ~-2.5"; sleep 2; }
-  side 2 0 0.2 12_baby
-  hand minecraft:cooked_beef
-  for i in 1 2 3 4; do aim; click; done
-  aim
-  shot 13_half 2
-  for i in 1 2 3 4 5; do aim; click; done
-  sleep 3
-  side 8 1 1.5 14_adult
-  hand minecraft:saddle
-  aim; click
-  sleep 1
-  side 8 1 1.5 15_saddled
-  hand minecraft:air
-  aim; click
-  sleep 2
+  sleep 12
+  hand eternalsnow:grapple_rod
   xdotool key F5
-  shot 16_riding 4
-  xdotool mousemove_relative --sync 0 -140
-  xdotool keydown w; shot 17_flying 2; shot 18_flying 2; xdotool keyup w
-  s "data get entity @e[type=eternalsnow:star_dragon,limit=1] Pos"
-  shot 19_hover 12
-  side_dummy=1
-  s "data get entity Tester Pos"
-  xdotool keydown shift; sleep 1; xdotool keyup shift
-  xdotool key F5; xdotool key F5
-  sleep 5
+  pos() { s "data get entity Tester Pos"; }
+  click
+  shot 30_web 0
+  pos; sleep 1; pos; sleep 1; pos
+  shot 31_swing 0
+  xdotool keydown w; shot 32_swing 1; pos; sleep 1; pos; shot 33_swing 0; xdotool keyup w
+  shot 34_hang 12
+  pos
+  xdotool keydown space; sleep 0.2; xdotool keyup space
+  shot 35_released 0
+  sleep 1; pos; sleep 4; pos
+  shot 36_landed 1
   cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
   echo stop >&3; sleep 10
   exit 0
