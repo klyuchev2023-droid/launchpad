@@ -400,3 +400,5 @@ print('blocks', len(blocks), 'keys', len(names))
 
 import gear16
 gear16.run()
+import aurora_mobs
+aurora_mobs.run()
