@@ -1,0 +1,202 @@
+Downloading Minecraft server
+Installing Fabric Loader 0.16.5(1.21.1) on the server
+Downloading required files
+Downloading library org.ow2.asm:asm:9.6
+Downloading library org.ow2.asm:asm-analysis:9.6
+Downloading library org.ow2.asm:asm-commons:9.6
+Downloading library org.ow2.asm:asm-tree:9.6
+Downloading library org.ow2.asm:asm-util:9.6
+Downloading library net.fabricmc:sponge-mixin:0.15.3+mixin.0.8.7
+Downloading library net.fabricmc:intermediary:1.21.1
+Downloading library net.fabricmc:fabric-loader:0.16.5
+Generating server launch JAR
+Unpacking 1.21.1/server-1.21.1.jar (versions:1.21.1) to versions/1.21.1/server-1.21.1.jar
+Unpacking com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar (libraries:com.github.oshi:oshi-core:6.4.10) to libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar
+Unpacking com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (libraries:com.google.code.gson:gson:2.10.1) to libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+Unpacking com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar (libraries:com.google.guava:failureaccess:1.0.1) to libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
+Unpacking com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar (libraries:com.google.guava:guava:32.1.2-jre) to libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar
+Unpacking com/mojang/authlib/6.0.54/authlib-6.0.54.jar (libraries:com.mojang:authlib:6.0.54) to libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar
+Unpacking com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar (libraries:com.mojang:brigadier:1.3.10) to libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar
+Unpacking com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar (libraries:com.mojang:datafixerupper:8.0.16) to libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar
+Unpacking com/mojang/logging/1.2.7/logging-1.2.7.jar (libraries:com.mojang:logging:1.2.7) to libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar
+Unpacking commons-io/commons-io/2.15.1/commons-io-2.15.1.jar (libraries:commons-io:commons-io:2.15.1) to libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar
+Unpacking io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar (libraries:io.netty:netty-buffer:4.1.97.Final) to libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar
+Unpacking io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar (libraries:io.netty:netty-codec:4.1.97.Final) to libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar
+Unpacking io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar (libraries:io.netty:netty-common:4.1.97.Final) to libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar
+Unpacking io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar (libraries:io.netty:netty-handler:4.1.97.Final) to libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar
+Unpacking io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar (libraries:io.netty:netty-resolver:4.1.97.Final) to libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar
+Unpacking io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar (libraries:io.netty:netty-transport:4.1.97.Final) to libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar (libraries:io.netty:netty-transport-classes-epoll:4.1.97.Final) to libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-x86_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-aarch_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar
+Unpacking io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar (libraries:io.netty:netty-transport-native-unix-common:4.1.97.Final) to libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar
+Unpacking it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar (libraries:it.unimi.dsi:fastutil:8.5.12) to libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar
+Unpacking net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar (libraries:net.java.dev.jna:jna:5.14.0) to libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar
+Unpacking net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar (libraries:net.java.dev.jna:jna-platform:5.14.0) to libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar
+Unpacking net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar (libraries:net.sf.jopt-simple:jopt-simple:5.0.4) to libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar
+Unpacking org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar (libraries:org.apache.commons:commons-lang3:3.14.0) to libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar
+Unpacking org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-api:2.22.1) to libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-core:2.22.1) to libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-slf4j2-impl:2.22.1) to libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar
+Unpacking org/joml/joml/1.10.5/joml-1.10.5.jar (libraries:org.joml:joml:1.10.5) to libraries/org/joml/joml/1.10.5/joml-1.10.5.jar
+Unpacking org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar (libraries:org.lz4:lz4-java:1.8.0) to libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
+Unpacking org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar (libraries:org.slf4j:slf4j-api:2.0.9) to libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar
+Starting net.fabricmc.loader.impl.game.minecraft.BundlerClassPathCapture
+[14:35:46] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.16.5
+[14:35:46] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[14:35:46] [main/INFO]: Loading 42 mods:
+	- eternalsnow 1.0.125
+	- fabric-api 0.102.0+1.21.1
+	   |-- fabric-api-base 0.4.42+6573ed8c6a
+	   |-- fabric-api-lookup-api-v1 1.6.68+b55973446a
+	   |-- fabric-biome-api-v1 13.0.29+5bd9f1bc6a
+	   |-- fabric-block-api-v1 1.0.22+0af3f5a76a
+	   |-- fabric-block-view-api-v2 1.0.10+6573ed8c6a
+	   |-- fabric-blockrenderlayer-v1 1.1.52+0af3f5a76a
+	   |-- fabric-client-tags-api-v1 1.1.15+6573ed8c6a
+	   |-- fabric-command-api-v1 1.2.49+f71b366f6a
+	   |-- fabric-command-api-v2 2.2.28+6ced4dd96a
+	   |-- fabric-commands-v0 0.2.66+df3654b36a
+	   |-- fabric-content-registries-v0 8.0.16+b55973446a
+	   |-- fabric-convention-tags-v1 2.0.19+7f945d5b6a
+	   |-- fabric-convention-tags-v2 2.5.0+c5e2b5c66a
+	   |-- fabric-crash-report-info-v1 0.2.29+0af3f5a76a
+	   |-- fabric-data-attachment-api-v1 1.1.27+1daea2156a
+	   |-- fabric-data-generation-api-v1 20.2.16+16c4ae256a
+	   |-- fabric-dimensions-v1 4.0.0+6fc22b996a
+	   |-- fabric-entity-events-v1 1.6.12+6fc22b996a
+	   |-- fabric-events-interaction-v0 0.7.12+ba9dae066a
+	   |-- fabric-game-rule-api-v1 1.0.53+6ced4dd96a
+	   |-- fabric-item-api-v1 11.0.0+afdfc9216a
+	   |-- fabric-item-group-api-v1 4.1.4+780172706a
+	   |-- fabric-key-binding-api-v1 1.0.47+0af3f5a76a
+	   |-- fabric-keybindings-v0 0.2.45+df3654b36a
+	   |-- fabric-lifecycle-events-v1 2.3.12+6c1df3606a
+	   |-- fabric-loot-api-v2 3.0.14+3f89f5a56a
+	   |-- fabric-loot-api-v3 1.0.2+3f89f5a56a
+	   |-- fabric-message-api-v1 6.0.13+6573ed8c6a
+	   |-- fabric-model-loading-api-v1 2.0.0+fe474d6b6a
+	   |-- fabric-networking-api-v1 4.2.2+60c3209b6a
+	   |-- fabric-object-builder-api-v1 15.2.0+40875a936a
+	   |-- fabric-particles-v1 4.0.2+6573ed8c6a
+	   |-- fabric-recipe-api-v1 5.0.12+650897126a
+	   |-- fabric-registry-sync-v0 5.1.2+60c3209b6a
+	   |-- fabric-renderer-api-v1 3.4.0+c705a49c6a
+	   |-- fabric-renderer-indigo 1.7.0+c705a49c6a
+	   |-- fabric-renderer-registries-v1 3.2.68+df3654b36a
+	   |-- fabric-rendering-data-attachment-v1 0.3.48+73761d2e6a
+	   |-- fabric-rendering-fluids-v1 3.1.6+1daea2156a
+	   |-- fabric-rendering-v0 1.1.71+df3654b36a
+	   |-- fabric-rendering-v1 5.0.5+df16efd06a
+	   |-- fabric-resource-conditions-api-v1 4.3.0+8dc279b16a
+	   |-- fabric-resource-loader-v0 1.3.0+565991296a
+	   |-- fabric-screen-api-v1 2.0.24+b55973446a
+	   |-- fabric-screen-handler-api-v1 1.3.86+b55973446a
+	   |-- fabric-sound-api-v1 1.0.23+6573ed8c6a
+	   |-- fabric-transfer-api-v1 5.1.16+3dccd3436a
+	   \-- fabric-transitive-access-wideners-v1 6.1.0+1daea2156a
+	- fabricloader 0.16.5
+	   \-- mixinextras 0.4.1
+	- java 21
+	- minecraft 1.21.1
+[14:35:46] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/tmp/server/libraries/net/fabricmc/sponge-mixin/0.15.3+mixin.0.8.7/sponge-mixin-0.15.3+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[14:35:46] [main/INFO]: Compatibility level set to JAVA_21
+[14:35:47] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[14:35:51] [main/ERROR]: No data fixer registered for stone_guardian
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_keeper
+[14:35:51] [main/ERROR]: No data fixer registered for hell_lord
+[14:35:51] [main/ERROR]: No data fixer registered for quantum_zombie
+[14:35:51] [main/ERROR]: No data fixer registered for quantum_skeleton
+[14:35:51] [main/ERROR]: No data fixer registered for quantum_creeper
+[14:35:51] [main/ERROR]: No data fixer registered for quantum_silverfish
+[14:35:51] [main/ERROR]: No data fixer registered for end_guard
+[14:35:51] [main/ERROR]: No data fixer registered for ice_king
+[14:35:51] [main/ERROR]: No data fixer registered for forest_keeper
+[14:35:51] [main/ERROR]: No data fixer registered for desert_pharaoh
+[14:35:51] [main/ERROR]: No data fixer registered for lich
+[14:35:51] [main/ERROR]: No data fixer registered for shadow
+[14:35:51] [main/ERROR]: No data fixer registered for shadow_warden
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_cow
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_sheep
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_pig
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_chicken
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_horse
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_wolf
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_rabbit
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_fox
+[14:35:51] [main/ERROR]: No data fixer registered for rose_deer
+[14:35:51] [main/ERROR]: No data fixer registered for amber_beetle
+[14:35:51] [main/ERROR]: No data fixer registered for azure_spirit
+[14:35:51] [main/ERROR]: No data fixer registered for ash_golem
+[14:35:51] [main/ERROR]: No data fixer registered for moss_boar
+[14:35:51] [main/ERROR]: No data fixer registered for lunar_hare
+[14:35:51] [main/ERROR]: No data fixer registered for coral_crab
+[14:35:51] [main/ERROR]: No data fixer registered for night_walker
+[14:35:51] [main/ERROR]: No data fixer registered for aurora_keeper
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_dragon
+[14:35:51] [main/ERROR]: No data fixer registered for star_dragon
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_golem
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_hound
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_eye
+[14:35:51] [main/ERROR]: No data fixer registered for abyss_portal
+[14:35:51] [main/ERROR]: No data fixer registered for eternal_lord
+[14:35:51] [main/ERROR]: No data fixer registered for emerald_lord
+[14:35:51] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[14:35:52] [main/INFO]: No existing world data, creating new world
+[14:35:52] [main/INFO]: Loaded 1620 recipes
+[14:35:52] [main/INFO]: Loaded 1411 advancements
+[14:35:53] [main/INFO]: Applied 280 biome modifications to 56 of 79 new biomes in 7.949 ms
+[14:35:53] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[14:35:53] [Server thread/INFO]: Loading properties
+[14:35:53] [Server thread/INFO]: Default game type: CREATIVE
+[14:35:53] [Server thread/INFO]: Generating keypair
+[14:35:53] [Server thread/INFO]: Starting Minecraft server on *:25565
+[14:35:53] [Server thread/INFO]: Using epoll channel type
+[14:35:53] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:35:53] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[14:35:53] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:35:53] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:35:53] [Server thread/INFO]: Preparing level "world"
+[14:35:57] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[14:35:57] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[14:35:57] [Worker-Main-3/INFO]: Preparing spawn area: 2%
+[14:35:58] [Worker-Main-2/INFO]: Preparing spawn area: 18%
+[14:35:58] [Worker-Main-3/INFO]: Preparing spawn area: 18%
+[14:35:59] [Worker-Main-1/INFO]: Preparing spawn area: 51%
+[14:35:59] [Worker-Main-3/INFO]: Preparing spawn area: 51%
+[14:36:00] [Server thread/INFO]: Time elapsed: 2952 ms
+[14:36:00] [Server thread/INFO]: Done (6.540s)! For help, type "help"
+[14:36:29] [Server thread/INFO]: Tester[/127.0.0.1:45950] logged in with entity id 35 at (3.5, 65.0, -8.5)
+[14:36:29] [Server thread/INFO]: Tester joined the game
+[14:36:29] [Server thread/INFO]: Tester has made the advancement [Eternal Snow]
+[14:37:30] [Server thread/INFO]: Made Tester a server operator
+[14:37:31] [Server thread/INFO]: Gamerule sendCommandFeedback is now set to: false
+[14:37:32] [Server thread/INFO]: Gamerule logAdminCommands is now set to: false
+[14:37:33] [Server thread/INFO]: Gamerule announceAdvancements is now set to: false
+[14:37:34] [Server thread/INFO]: Gamerule doDaylightCycle is now set to: false
+[14:37:35] [Server thread/INFO]: Gamerule doMobSpawning is now set to: false
+[14:37:36] [Server thread/INFO]: Set the time to 2000
+[14:37:47] [Server thread/INFO]: Set Tester's game mode to Survival Mode
+[14:37:48] [Server thread/INFO]: Applied effect Resistance to Tester
+[14:37:49] [Server thread/INFO]: Teleported Tester to 4000.500000, 200.000000, 4000.500000
+[14:37:52] [Server thread/WARN]: Tester moved too quickly! 0.0,-10.806526110009003,0.0
+[14:37:52] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2311ms or 46 ticks behind
+[14:38:20] [Server thread/INFO]: Successfully filled 6161 block(s)
+[14:38:21] [Server thread/INFO]: Successfully filled 54 block(s)
+[14:38:22] [Server thread/INFO]: Teleported Tester to 4000.500000, 180.000000, 4000.500000
+[14:38:22] [Server thread/WARN]: Tester moved too quickly! 0.0,108.0,0.0
+[14:38:22] [Server thread/WARN]: Tester moved too quickly! 0.0,108.0,0.0
+[14:38:22] [Server thread/WARN]: Tester moved too quickly! 0.0,108.0,0.0
+[14:38:22] [Server thread/WARN]: Tester moved too quickly! 0.0,108.0,0.0
+[14:38:22] [Server thread/WARN]: Tester moved too quickly! 0.0,108.0,0.0
+[14:38:22] [Server thread/WARN]: Tester moved too quickly! 0.0,108.0,0.0
+[14:38:23] [Server thread/INFO]: Set the time to 6000
+[14:38:36] [Server thread/INFO]: Replaced a slot on Tester with [Grapple Rod]
+[14:38:40] [Server thread/INFO]: Tester has the following entity data: [4000.5d, 202.83480192665004d, 4012.8573789228167d]
+[14:38:42] [Server thread/INFO]: Tester has the following entity data: [4000.5d, 192.8697164824022d, 4046.5617518351078d]
+[14:38:44] [Server thread/INFO]: Tester has the following entity data: [4000.5d, 185.0957617613258d, 4005.434412285301d]
+[14:38:46] [Server thread/INFO]: Tester has the following entity data: [4000.5d, 181.0388571528082d, 4022.9780657433303d]
+[14:38:48] [Server thread/INFO]: Tester has the following entity data: [4000.5d, 207.98552314534578d, 4053.8225731612697d]
+[14:39:01] [Server thread/INFO]: Tester has the following entity data: [4000.5d, 182.16000605836953d, 4030.0301549257047d]
+[14:39:04] [Server thread/INFO]: Tester has the following entity data: [4000.5d, 180.0d, 4029.3248843141073d]
+[14:39:09] [Server thread/INFO]: Tester has the following entity data: [4000.5d, 180.0d, 4029.3248843141073d]
