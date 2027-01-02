@@ -113,7 +113,8 @@ if [ -f "$ROOT/.github/client-quick" ]; then
   xdotool mousemove_relative --sync 0 -140
   xdotool keydown w; shot 17_flying 2; shot 18_flying 2; xdotool keyup w
   s "data get entity @e[type=eternalsnow:star_dragon,limit=1] Pos"
-  shot 19_hover 3
+  shot 19_hover 12
+  side_dummy=1
   s "data get entity Tester Pos"
   xdotool keydown shift; sleep 1; xdotool keyup shift
   xdotool key F5; xdotool key F5
