@@ -397,3 +397,6 @@ for (ns, kind, name), v in tags.items():
     w(p, {'replace': False, 'values': old + [x for x in dict.fromkeys(v) if x not in old]})
 open(R + '/aurora_blocks.txt', 'w').write('\n'.join(blocks) + '\n')
 print('blocks', len(blocks), 'keys', len(names))
+
+import gear16
+gear16.run()
