@@ -34,7 +34,7 @@ guiScale:2
 OPT
 # тени: ставим Iris и Sodium и включаем наш пак
 if [ -f "$ROOT/.github/client-quick" ]; then
-  I="1.8.1+1.21.1-fabric"; S="mc1.21.1-0.6.0-fabric"
+  I="1.8.1+1.21.1-fabric"; S="mc1.21.1-0.6.5-fabric"
   sed -i "s/version '1.7-SNAPSHOT'/version '1.8-SNAPSHOT'/" build.gradle
   cat >> build.gradle <<GR
 
