@@ -69,7 +69,8 @@ jobs:
             || gh release create "v$VERSION" --target "$GITHUB_SHA" --latest \
                  --title "Готовая версия мода $VERSION" --notes "Скачай jar ниже и положи в папку mods."
           gh release edit "v$VERSION" --title "Готовая версия мода $VERSION" --latest
-          gh release upload "v$VERSION" "eternalsnow-$VERSION.jar" --clobber
+          cp "$JAR" eternalsnow.jar
+          gh release upload "v$VERSION" "eternalsnow-$VERSION.jar" eternalsnow.jar --clobber
 
       - uses: actions/upload-artifact@v4
         with:

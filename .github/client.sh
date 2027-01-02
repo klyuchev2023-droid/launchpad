@@ -71,39 +71,62 @@ shot 00_start 10
 # быстрый режим: Край сияния и мечи
 if [ -f "$ROOT/.github/client-quick" ]; then
   U="execute in eternalsnow:aurora run"
+  click() { xdotool mousemove 640 360 mousedown 3 sleep 0.15 mouseup 3; sleep 1; }
+  hand() { s "item replace entity Tester weapon.mainhand with $1"; sleep 1; }
+  aim() { s "execute as Tester at @s anchored eyes facing entity @e[type=eternalsnow:star_dragon,limit=1] feet run tp @s ~ ~ ~ facing entity @e[type=eternalsnow:star_dragon,limit=1] eyes"; sleep 1; }
   s "gamemode creative Tester"
   s "$U tp Tester 4000 200 4000"
   sleep 30
-  s "$U fill 3985 179 3985 4015 179 4015 minecraft:smooth_stone"
-  s "$U tp Tester 4000.5 180 4000.5 0 5"
+  s "$U fill 3970 179 3970 4030 179 4030 minecraft:smooth_stone"
+  s "$U setblock 4000 179 4002 minecraft:magma_block"
+  s "$U setblock 4000 180 4002 eternalsnow:star_dragon_egg"
+  s "$U tp Tester 4000.5 180 4000.2 0 35"
   s "time set 6000"
-  sleep 15
-  for it in creator_sword eternity_blade storm_blade abyssite_pickaxe; do
-    s "item replace entity Tester weapon.mainhand with eternalsnow:$it"
-    shot 10_${it}_first 5
-    xdotool key F5; xdotool key F5
-    shot 11_${it}_front 4
-    xdotool key F5
-  done
-  s "clear Tester"
-  n=0
-  for it in creator_sword eternity_blade abyss_heart eternity_amulet home_compass quantum_helmet quantum_chestplate hero_book teleport_scythe; do
-    s "item replace entity Tester hotbar.$n with eternalsnow:$it"; n=$((n+1))
-  done
-  xdotool key e
-  shot 12_inventory 5
-  xdotool key Escape
-  s "gamemode spectator Tester"
-  s "$U tp Tester 4000 183 4012 180 15"
-  x=3990
-  for m in abyss_cow abyss_sheep abyss_golem abyss_hound; do
-    s "$U summon eternalsnow:$m $x 180 4002 {NoAI:1b}"; x=$((x+7))
-  done
-  shot 20_animals 15
-  s "$U kill @e[type=!minecraft:player,x=4000,y=180,z=4000,distance=..40]"
-  s "$U summon eternalsnow:abyss_keeper 3996 180 4002 {NoAI:1b}"
-  s "$U summon eternalsnow:desert_pharaoh 4004 180 4002 {NoAI:1b}"
-  shot 21_bosses 15
+  sleep 10
+  hand eternalsnow:star_dragon_egg
+  shot 10_egg 5
+  hand minecraft:blaze_powder
+  click; click
+  shot 11_egg_cracks 2
+  click
+  sleep 6
+  hand minecraft:air
+  aim
+  shot 12_baby 3
+  hand minecraft:cooked_beef
+  for i in 1 2 3 4; do aim; click; done
+  aim
+  shot 13_half 2
+  for i in 1 2 3 4 5; do aim; click; done
+  sleep 3; aim
+  shot 14_adult 2
+  hand minecraft:saddle
+  aim; click
+  sleep 1; aim
+  shot 15_saddled 2
+  hand minecraft:air
+  aim; click
+  sleep 2
+  xdotool key F5
+  s "execute as Tester at @s run tp @s ~ ~ ~"
+  shot 16_riding 4
+  xdotool mousemove_relative --sync 0 -120
+  xdotool keydown w; shot 17_flying 4; shot 18_flying 2; xdotool keyup w
+  s "data get entity Tester Pos"
+  xdotool keydown shift; sleep 1; xdotool keyup shift
+  xdotool key F5; xdotool key F5
+  sleep 5
+  # крюк на 55 блоков
+  s "$U kill @e[type=eternalsnow:star_dragon]"
+  s "$U fill 3998 180 4055 4002 190 4055 minecraft:gold_block"
+  s "$U tp Tester 4000.5 180 4000.5 0 -5"
+  sleep 3
+  hand eternalsnow:grapple_rod
+  shot 20_hook_before 2
+  click
+  sleep 5
+  s "data get entity Tester Pos"
+  shot 21_hook_after 1
   cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
   echo stop >&3; sleep 10
   exit 0
