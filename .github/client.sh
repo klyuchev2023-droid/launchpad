@@ -35,6 +35,7 @@ OPT
 # тени: ставим Iris и Sodium и включаем наш пак
 if [ -f "$ROOT/.github/client-quick" ]; then
   I="1.8.1+1.21.1-fabric"; S="mc1.21.1-0.6.0-fabric"
+  sed -i "s/version '1.7-SNAPSHOT'/version '1.8-SNAPSHOT'/" build.gradle
   cat >> build.gradle <<GR
 
 repositories { maven { url = "https://api.modrinth.com/maven" } }
@@ -48,7 +49,7 @@ dependencies {
 GR
   mkdir -p run/shaderpacks run/config
   cp eternalsnow-shadows.zip run/shaderpacks/
-  printf 'shaderPack=eternalsnow-shadows.zip\nenableShaders=true\n' > run/config/iris.properties
+  printf 'shaderPack=eternalsnow-shadows.zip\nenableShaders=false\n' > run/config/iris.properties
 fi
 export DISPLAY=:99
 Xvfb :99 -screen 0 1280x720x24 &
@@ -132,13 +133,36 @@ if [ -f "$ROOT/.github/client-quick" ]; then
     shot 50_${it}_front 4
     xdotool key F5
   done
+  # мобы Края сияния
+  s "gamemode spectator Tester"
+  s "$U fill 2090 179 2090 2120 179 2110 minecraft:smooth_stone"
+  s "$U tp Tester 2105 183 2112 180 15"
+  s "time set 6000"
+  sleep 20
+  x=2094
+  for m in rose_deer amber_beetle azure_spirit ash_golem; do
+    s "$U summon eternalsnow:$m $x 180 2102 {NoAI:1b,Rotation:[20f,0f]}"; x=$((x+7))
+  done
+  shot 70_mobs_a 12
+  s "$U kill @e[type=!minecraft:player,x=2105,y=180,z=2100,distance=..30]"
+  x=2094
+  for m in moss_boar lunar_hare coral_crab night_walker; do
+    s "$U summon eternalsnow:$m $x 180 2104 {NoAI:1b,Rotation:[20f,0f]}"; x=$((x+7))
+  done
+  shot 71_mobs_b 12
+  s "$U kill @e[type=!minecraft:player,x=2105,y=180,z=2100,distance=..30]"
+  s "$U summon eternalsnow:aurora_keeper 2105 180 2102 {NoAI:1b}"
+  shot 72_keeper 12
+  s "$U kill @e[type=eternalsnow:aurora_keeper]"
   # тени: столбы и крыша, утреннее солнце
   s "$U fill 2000 180 1996 2000 185 1996 eternalsnow:amber_log"
   s "$U fill 2006 180 1996 2006 184 1996 eternalsnow:amber_log"
   s "$U fill 1999 185 1995 2007 185 1997 eternalsnow:rose_planks"
   s "time set 3000"
   s "$U tp Tester 2004 186 2010 180 30"
-  shot 60_shadows 12
+  shot 60_no_shadows 12
+  xdotool key k
+  shot 61_shadows 30
   cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
   echo stop >&3; sleep 10
   exit 0
