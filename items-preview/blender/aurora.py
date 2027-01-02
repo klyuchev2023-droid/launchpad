@@ -402,3 +402,5 @@ import gear16
 gear16.run()
 import aurora_mobs
 aurora_mobs.run()
+import redraw
+redraw.items(); redraw.blocks()
