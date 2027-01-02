@@ -70,21 +70,40 @@ shot 00_start 10
 
 # быстрый режим: Край сияния и мечи
 if [ -f "$ROOT/.github/client-quick" ]; then
-  # только тени: столбы и крыша стоят на большой площадке
-  s "gamemode spectator Tester"
-  s "execute in eternalsnow:aurora run tp Tester 3000 200 3000"
-  sleep 30
   U="execute in eternalsnow:aurora run"
-  s "$U fill 2980 179 2980 3020 179 3020 minecraft:smooth_stone"
-  for x in 2992 3000 3008; do s "$U fill $x 180 3000 $x 185 3000 eternalsnow:amber_log"; done
-  s "$U fill 2998 186 2997 3004 186 3003 eternalsnow:rose_planks"
-  s "$U tp Tester 3000 192 3018 180 32"
-  s "time set 2500"
-  shot 60_no_shadows 20
-  xdotool key k
-  shot 61_shadows 40
-  s "time set 9500"
-  shot 62_shadows_evening 20
+  s "gamemode creative Tester"
+  s "$U tp Tester 4000 200 4000"
+  sleep 30
+  s "$U fill 3985 179 3985 4015 179 4015 minecraft:smooth_stone"
+  s "$U tp Tester 4000.5 180 4000.5 0 5"
+  s "time set 6000"
+  sleep 15
+  for it in creator_sword eternity_blade storm_blade abyssite_pickaxe; do
+    s "item replace entity Tester weapon.mainhand with eternalsnow:$it"
+    shot 10_${it}_first 5
+    xdotool key F5; xdotool key F5
+    shot 11_${it}_front 4
+    xdotool key F5
+  done
+  s "clear Tester"
+  n=0
+  for it in creator_sword eternity_blade abyss_heart eternity_amulet home_compass quantum_helmet quantum_chestplate hero_book teleport_scythe; do
+    s "item replace entity Tester hotbar.$n with eternalsnow:$it"; n=$((n+1))
+  done
+  xdotool key e
+  shot 12_inventory 5
+  xdotool key Escape
+  s "gamemode spectator Tester"
+  s "$U tp Tester 4000 183 4012 180 15"
+  x=3990
+  for m in abyss_cow abyss_sheep abyss_golem abyss_hound; do
+    s "$U summon eternalsnow:$m $x 180 4002 {NoAI:1b}"; x=$((x+7))
+  done
+  shot 20_animals 15
+  s "$U kill @e[type=!minecraft:player,x=4000,y=180,z=4000,distance=..40]"
+  s "$U summon eternalsnow:abyss_keeper 3996 180 4002 {NoAI:1b}"
+  s "$U summon eternalsnow:desert_pharaoh 4004 180 4002 {NoAI:1b}"
+  shot 21_bosses 15
   cp client.log "$SHOTS/"; cp /tmp/server/log.txt "$SHOTS/server.log"
   echo stop >&3; sleep 10
   exit 0
